@@ -48,6 +48,12 @@
   color-scheme: dark;
 }
 
+/* Light surfaces stay light at night, so ink on them has to stay navy. */
+.dark :is(.bg-white, .gingham, .bg-pink, .bg-kraft-light) {
+  --ink: #212c59;
+  --muted: #5b4a3a;
+}
+
 @theme inline {
   --font-sign: 'Anton', 'Impact', sans-serif;
   --font-hand: 'Kalam', cursive;

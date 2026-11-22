@@ -5,6 +5,7 @@
 
     const rough = uid("rough");
     const towel = uid("towel");
+    const dry = uid("dry");
 </script>
 
 <svg viewBox="0 0 320 280" class={className} role="img" aria-label="A chaiwala pouring tea through a strainer into a glass">
@@ -13,6 +14,10 @@
             <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="4" result="n" />
             <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" />
         </filter>
+        <filter id={dry} x="-10%" y="-30%" width="120%" height="160%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.015 0.35" numOctaves="3" seed="9" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="16" />
+        </filter>
         <pattern id={towel} width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
             <rect width="10" height="10" fill="var(--pink)" />
             <path d="M0 2h10M2 0v10" stroke="var(--red)" stroke-width="1.6" />
@@ -20,7 +25,10 @@
     </defs>
 
     <!-- dry-brush backing band -->
-    <path d="M18 168 C80 150 210 160 306 150 L312 214 C220 222 90 226 10 218 Z" fill="var(--kraft-deep)" opacity="0.45" />
+    <g filter="url(#{dry})">
+        <path d="M18 168 C80 150 210 160 306 150 L312 214 C220 222 90 226 10 218 Z" fill="var(--kraft-deep)" opacity="0.55" />
+        <path d="M40 120 L130 116 L128 150 L44 156 Z" fill="var(--kraft-mid)" opacity="0.6" />
+    </g>
 
     <!-- brand seal, like the टपरी mark in the sketch -->
     <g transform="translate(272 42) rotate(-8)">

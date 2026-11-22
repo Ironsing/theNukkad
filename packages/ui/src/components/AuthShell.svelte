@@ -31,7 +31,7 @@
 
     <div class="mt-12 flex w-full max-w-sm flex-col items-center text-center">
         <p class="relative font-sign text-[64px] leading-[0.85] tracking-tight text-ink uppercase">
-            <span class="block text-[22px] tracking-[0.3em] text-ink-soft">@the</span>
+            <span class="mb-2 block text-[22px] leading-none tracking-[0.3em] text-ink-soft">@the</span>
             <span class="relative inline-block -rotate-2 bg-red px-3 pt-1 pb-2 text-white shadow-[5px_5px_0_var(--ink)] wobble">Nukkad</span>
         </p>
         <Stamp text={app} tone="ink" tilt={6} class="mt-4 bg-cream/70" />

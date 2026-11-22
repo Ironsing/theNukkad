@@ -42,14 +42,15 @@
                 </span>
             {/each}
 
-            {#if stamp && size === "lg"}
-                <Stamp text="Ready" sub="collect now" slam tilt={-14} class="absolute -right-2 -bottom-9 bg-cream/80" />
-            {/if}
         </div>
 
         <div class="{size === 'lg' ? 'mt-6 border-t-[3px] pt-3' : 'mt-2 border-t-2 pt-1.5'} flex items-center justify-between gap-3 border-dashed border-ink/40">
             <span class="truncate font-sign uppercase {size === 'lg' ? 'text-lg' : 'text-xs'}">{from}</span>
-            <span class="halftone-red h-5 w-14 shrink-0 opacity-70" aria-hidden="true"></span>
+            {#if stamp && size === "lg"}
+                <Stamp text="Ready" sub="collect now" slam tilt={-10} class="-my-2 shrink-0 bg-cream/80" />
+            {:else}
+                <span class="halftone-red h-5 w-14 shrink-0 opacity-70" aria-hidden="true"></span>
+            {/if}
         </div>
 
         {@render children?.()}
