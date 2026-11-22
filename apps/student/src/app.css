@@ -1,8 +1,13 @@
 @import 'tailwindcss';
-@import '@thenukkad/core/theme.css';
+@import '@thenukkad/ui/theme.css';
 @plugin '@tailwindcss/typography';
 
-@theme {
-  /* The student app's accent. */
-  --color-accent: var(--color-accent-green);
+:root {
+  --accent: #a8ecc8;
+  --accent-strong: #1b7f50;
+}
+
+.dark {
+  --accent: #2f6b50;
+  --accent-strong: #8fe3b6;
 }

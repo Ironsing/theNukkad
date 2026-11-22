@@ -4,26 +4,33 @@ import {
   configureCodeDelivery,
   enableRedirectsOnAuthChanges,
 } from '@thenukkad/core'
+import { syncClock, theme } from '@thenukkad/ui'
 import './app.css'
 import App from './App.svelte'
 
-// The routes this app has, and where a signed-out visitor belongs on each: what
-// a page can't know on its own.
+const guarded = [
+  '/',
+  '/home',
+  '/orders',
+  '/preorders',
+  '/menu',
+  '/account',
+  '/profile',
+  '/setup',
+  '/password',
+  '/reset-password',
+]
+
 enableRedirectsOnAuthChanges({
   home: '/home',
   resetPassword: '/reset-password',
-  signedOutRedirects: {
-    '/': '/login',
-    '/home': '/login',
-  '/orders': '/login',
-  '/preorders': '/login',
-    '/reset-password': '/login',
-  },
+  signedOutRedirects: Object.fromEntries(guarded.map((route) => [route, '/login'])),
 })
 
-// The native app gets a code out of the recovery email instead of the link,
-// which can't redirect back into the WebView.
 configureCodeDelivery(Capacitor.isNativePlatform() ? 'manual' : 'link')
+
+theme.apply()
+void syncClock()
 
 const app = mount(App, {
   target: document.getElementById('app')!,

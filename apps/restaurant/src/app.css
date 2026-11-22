@@ -1,9 +1,13 @@
 @import 'tailwindcss';
-@import '@thenukkad/core/theme.css';
+@import '@thenukkad/ui/theme.css';
 @plugin '@tailwindcss/typography';
 
-@theme {
-  /* The outlet app's accent: orange, so no screen here is ever mistaken for the
-     student app's. */
-  --color-accent: var(--color-accent-orange);
+:root {
+  --accent: #ffc59e;
+  --accent-strong: #b44a14;
+}
+
+.dark {
+  --accent: #7a4228;
+  --accent-strong: #ffb98c;
 }

@@ -13,8 +13,10 @@
   "dependencies": {
     "@capacitor/android": "^8.5.3",
     "@capacitor/core": "^8.5.3",
+    "@lucide/svelte": "^1.77.0",
     "@supabase/supabase-js": "^2.117.3",
     "@thenukkad/core": "*",
+    "@thenukkad/ui": "*",
     "svelte-spa-router": "^5.1.1"
   },
   "devDependencies": {
