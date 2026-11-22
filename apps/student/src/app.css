@@ -3,11 +3,6 @@
 @plugin '@tailwindcss/typography';
 
 :root {
-  --accent: #a8ecc8;
-  --accent-strong: #1b7f50;
-}
-
-.dark {
-  --accent: #2f6b50;
-  --accent-strong: #8fe3b6;
+  --accent: var(--pink);
+  --on-accent: var(--white);
 }

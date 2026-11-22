@@ -53,10 +53,10 @@ class Theme {
         document.documentElement.classList.toggle('dark', this.dark);
 
         const meta = document.querySelector('meta[name="theme-color"]');
-        const paper = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+        const kraft = getComputedStyle(document.documentElement).getPropertyValue('--kraft').trim();
 
-        if (meta && paper) {
-            meta.setAttribute('content', paper);
+        if (meta && kraft) {
+            meta.setAttribute('content', kraft);
         }
     }
 }
