@@ -23,35 +23,59 @@
   --nonveg: #c62828;
   --egg: #d98a00;
 
+  /* Fixed plates: navy is always navy, so bg-navy/text-cream never flip. */
+  --navy: #212c59;
+  --shade: var(--navy);
+
+  /* Panels. Cream by day; at night they turn to enamel. */
+  --surface: var(--cream);
+  --surface-2: var(--cream-2);
+  --slip: var(--white);
+
   color-scheme: light;
 }
 
+/* Night: the kraft page only a shade dimmer, so navy lettering still sits on it;
+   the panels turn to enamel (navy plate, cream lettering, cream pinstripe). */
 .dark {
-  --kraft: #151b39;
-  --kraft-mid: #1c2448;
-  --kraft-deep: #0d1129;
-  --cream: #222b57;
-  --cream-2: #2b3566;
-  --ink: #fcefd9;
-  --ink-soft: #e8b987;
-  --muted: #c9b195;
-  --red: #ff4652;
-  --pink: #ff86a8;
-  --pink-soft: #5c2a48;
-  --white: #fffdf8;
-  --scrim: rgb(5 8 20 / 0.7);
+  --kraft: #bd8f60;
+  --kraft-mid: #a97d50;
+  --kraft-deep: #7c654b;
+  --scrim: rgb(20 16 12 / 0.6);
+  --shade: #18204a;
 
-  --veg: #5fd27b;
-  --nonveg: #ff7a72;
-  --egg: #ffc24d;
-
-  color-scheme: dark;
+  --surface: #233069;
+  --surface-2: #314089;
+  --slip: #233069;
 }
 
-/* Light surfaces stay light at night, so ink on them has to stay navy. */
-.dark :is(.bg-white, .gingham, .bg-pink, .bg-kraft-light) {
-  --ink: #212c59;
+.dark :is(.sign, .bg-surface, .bg-surface-2, .bg-slip) {
+  --ink: #fcefd9;
+  --ink-soft: #f2c894;
+  --muted: #d4bc9f;
+}
+
+/* Highlights stay light at night (they are what pops), so their ink is navy again. */
+.dark :is(.bg-white, .bg-cream, .bg-cream-2, .gingham, .bg-pink, .bg-pink-soft, .bg-accent, .bg-red, .bg-kraft, .bg-kraft-mid, [class*="bg-kraft-mid/"], [class*="bg-kraft/"], [class*="bg-white/"], [class*="bg-cream/"]) {
+  --ink: var(--navy);
+  --ink-soft: #3b4884;
   --muted: #5b4a3a;
+}
+
+/* Inherited text colour was resolved higher up, so panels and highlights
+   re-declare it. In the base layer so a text-* utility on the element still wins. */
+@layer base {
+  .dark :is(.sign, .bg-surface, .bg-surface-2, .bg-slip) {
+    color: var(--ink);
+  }
+
+  .dark :is(.bg-white, .bg-cream, .bg-cream-2, .gingham, .bg-pink, .bg-pink-soft, .bg-kraft, .bg-kraft-mid, [class*="bg-kraft-mid/"], [class*="bg-kraft/"], [class*="bg-white/"], [class*="bg-cream/"]) {
+    color: var(--navy);
+  }
+}
+
+.dark .stripes {
+  background-image: repeating-linear-gradient(135deg, var(--red) 0 10px, var(--navy) 10px 20px);
 }
 
 @theme inline {
@@ -65,6 +89,10 @@
   --color-kraft-deep: var(--kraft-deep);
   --color-cream: var(--cream);
   --color-cream-2: var(--cream-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-slip: var(--slip);
+  --color-navy: var(--navy);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
@@ -78,11 +106,11 @@
   --color-nonveg: var(--nonveg);
   --color-egg: var(--egg);
 
-  --shadow-ink: 4px 4px 0 var(--ink);
-  --shadow-ink-sm: 2px 2px 0 var(--ink);
-  --shadow-ink-lg: 7px 7px 0 var(--ink);
+  --shadow-ink: 4px 4px 0 var(--shade);
+  --shadow-ink-sm: 2px 2px 0 var(--shade);
+  --shadow-ink-lg: 7px 7px 0 var(--shade);
   /* Misregistered screen-print: a red plate slipped under the navy one. */
-  --shadow-print: 3px 3px 0 var(--red), 7px 7px 0 var(--ink);
+  --shadow-print: 3px 3px 0 var(--red), 7px 7px 0 var(--shade);
 
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
@@ -135,7 +163,7 @@
 @layer components {
   /* A painted signboard: cream panel, wobbly hand-cut corners, navy outline. */
   .sign {
-    background: var(--cream);
+    background: var(--surface);
     border: 3px solid var(--ink);
     border-radius: 14px 20px 12px 18px / 18px 12px 20px 14px;
     box-shadow: var(--shadow-ink);
@@ -161,15 +189,16 @@
 
   .press:active:not(:disabled) {
     transform: translate(3px, 3px) scale(0.985);
-    box-shadow: 1px 1px 0 var(--ink);
+    box-shadow: 1px 1px 0 var(--shade);
   }
 
   .label {
-    font-family: var(--font-sign);
-    font-size: 13px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    line-height: 1;
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.15;
   }
 
   .hand {
@@ -302,7 +331,7 @@
 }
 
 @utility skeleton {
-  background: linear-gradient(90deg, var(--cream-2) 25%, var(--cream) 50%, var(--cream-2) 75%);
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface) 50%, var(--surface-2) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
 }

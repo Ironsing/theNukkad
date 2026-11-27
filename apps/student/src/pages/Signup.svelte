@@ -100,7 +100,7 @@
                 We sent a confirmation to <b class="break-all">{sentTo}</b>.
                 {usesEmailLinks() ? "Open the email and follow the link to finish." : "Type the 6-digit code from it below."}
             </p>
-            <Stamp text="Sent" tone="red" tilt={10} slam class="absolute -top-9 right-0 bg-cream" />
+            <Stamp text="Sent" tone="red" tilt={10} slam class="absolute -top-9 right-0 bg-surface" />
         </div>
 
         {#if !usesEmailLinks()}

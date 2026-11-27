@@ -15,7 +15,7 @@
 
 <nav
     aria-label="Main"
-    class="fixed inset-x-0 bottom-0 z-40 border-t-[3px] border-ink bg-ink"
+    class="fixed inset-x-0 bottom-0 z-40 border-t-[3px] border-ink bg-navy"
     style="padding-bottom: env(safe-area-inset-bottom)"
 >
     <div class="h-1.5 stripes opacity-90" aria-hidden="true"></div>

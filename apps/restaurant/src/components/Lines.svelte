@@ -15,7 +15,7 @@
     {#each lines as line (line.id)}
         <li class="flex items-center gap-3">
             <span
-                class="wobble flex shrink-0 items-center justify-center border-ink bg-ink font-sign text-cream tabular-nums {big
+                class="wobble flex shrink-0 items-center justify-center border-ink bg-navy font-sign text-cream tabular-nums {big
                     ? 'h-14 min-w-16 border-[3px] px-2 text-4xl'
                     : 'h-9 min-w-10 border-2 px-1.5 text-xl'}"
             >

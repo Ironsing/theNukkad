@@ -17,8 +17,8 @@
     } = $props();
 </script>
 
-<div class="drop-shadow-[4px_4px_0_var(--ink)]" style="transform: rotate({tilt}deg)">
-    <article class="perforated bg-white px-4 py-5">
+<div class="drop-shadow-[4px_4px_0_var(--shade)]" style="transform: rotate({tilt}deg)">
+    <article class="perforated bg-slip px-4 py-5">
         <header class="mb-2 flex items-baseline justify-between gap-2 border-b-[3px] border-dashed border-ink pb-2">
             <h2 class="min-w-0 truncate text-3xl text-ink">{group.restaurantName}</h2>
             <a href="#/restaurant/{group.restaurantId}" class="label shrink-0 py-2 text-red underline decoration-2 underline-offset-4">Add more</a>

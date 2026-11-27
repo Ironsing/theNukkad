@@ -23,14 +23,14 @@
 
 <div class="animate-rise flex flex-col items-center px-6 py-10 text-center">
     <div class="relative mb-5">
-        <div class="wobble flex size-28 items-center justify-center border-[3px] border-ink bg-cream shadow-print">
+        <div class="wobble flex size-28 items-center justify-center border-[3px] border-ink bg-surface shadow-print">
             {#if Icon}
                 <Icon size={52} strokeWidth={2.2} class="text-ink" />
             {:else}
                 <CuttingChai size={52} />
             {/if}
         </div>
-        <Stamp text="Khaali" tone="red" tilt={12} class="absolute -right-8 -bottom-2 bg-cream" />
+        <Stamp text="Khaali" tone="red" tilt={12} class="absolute -right-8 -bottom-2 bg-surface" />
     </div>
     <h2 class="max-w-[14ch] text-4xl text-ink">{title}</h2>
     <p class="hand mt-1 -rotate-2 text-lg text-red">{aside}</p>

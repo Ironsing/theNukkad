@@ -29,7 +29,7 @@
         <h2 class="relative text-3xl text-ink">{title}</h2>
         {#if count !== undefined}
             <span
-                class="relative -translate-y-1 rotate-3 rounded-full border-2 border-ink bg-ink px-2 py-0.5 font-sign text-sm leading-none text-cream"
+                class="relative -translate-y-1 rotate-3 rounded-full border-2 border-ink bg-navy px-2 py-0.5 font-sign text-sm leading-none text-cream"
             >
                 {count}
             </span>

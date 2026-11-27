@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { ArrowRight, Plus, Soup } from "@lucide/svelte";
+    import { Plus, Soup } from "@lucide/svelte";
     import { rupees } from "@thenukkad/core";
     import { BrushMark, Button, EmptyState, SectionHead, Skeleton, Stamp, Tag, clock, openState, wall } from "@thenukkad/ui";
     import { activity } from "../lib/activity.svelte";
@@ -48,7 +48,7 @@
             {#each activity.active as ticket, i (`${ticket.kind}:${ticket.id}`)}
                 <div class="relative animate-rise" style="animation-delay: {Math.min(i, 6) * 40}ms">
                     {#if ticket.stage === "ready" && i === 0}
-                        <Stamp text="Ready" tone="red" tilt={-10} slam class="absolute -top-7 right-24 z-10 bg-cream" />
+                        <Stamp text="Ready" tone="red" tilt={-10} slam class="absolute -top-7 right-24 z-10 bg-surface" />
                     {/if}
                     <TicketCard {ticket} />
                 </div>
@@ -62,11 +62,9 @@
         <p class="label relative text-ink-soft">
             {places.loaded ? `${openCount} stall${openCount === 1 ? "" : "s"} open now` : "Checking the stalls"}
         </p>
-        <p class="relative mt-1 font-sign text-[40px] leading-[0.95] uppercase">
-            Hungry?<br /><span class="text-red">Pick a stall</span>
-        </p>
+        <p class="relative mt-1 font-sign text-[52px] leading-[0.9] uppercase">Hungry?</p>
         <span class="relative mt-4 inline-flex min-h-12 items-center gap-2 border-[3px] border-ink bg-accent px-5 font-sign text-lg tracking-wide text-on-accent uppercase wobble shadow-ink-sm">
-            See restaurants <ArrowRight size={20} strokeWidth={3} />
+            Pick a stall
         </span>
     </a>
 

@@ -4,7 +4,7 @@
     import { connection, toasts } from "../lib/live.svelte";
 
     const tones = {
-        info: "bg-cream text-ink",
+        info: "bg-surface text-ink",
         success: "bg-accent text-on-accent",
         error: "bg-red text-white",
     };
@@ -18,7 +18,7 @@
         <div
             role="status"
             transition:fly={{ y: 24, duration: 260 }}
-            class="wobble pointer-events-auto flex items-center gap-2 border-[3px] border-ink bg-ink px-4 py-2 font-sign text-[15px] tracking-wide text-cream uppercase shadow-[4px_4px_0_var(--red)]"
+            class="wobble pointer-events-auto flex items-center gap-2 border-[3px] border-ink bg-navy px-4 py-2 font-sign text-[15px] tracking-wide text-cream uppercase shadow-[4px_4px_0_var(--red)]"
         >
             <WifiOff size={18} strokeWidth={2.8} />
             Offline. Showing what we have.

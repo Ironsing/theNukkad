@@ -24,7 +24,7 @@
     const Icon = $derived(icon);
     const navigable = $derived(Boolean(href || onclick));
     const classes = $derived(
-        `flex min-h-14 w-full items-center gap-3 px-4 py-2.5 text-left ${navigable ? "transition active:bg-cream-2" : ""} ${
+        `flex min-h-14 w-full items-center gap-3 px-4 py-2.5 text-left ${navigable ? "transition active:bg-surface-2" : ""} ${
             danger ? "text-red" : "text-ink"
         }`,
     );

@@ -153,7 +153,7 @@
 
         {#if paused}
             <div class="stripes sign mt-4 p-1">
-                <p class="bg-white px-3 py-2 text-center font-sign text-lg tracking-wide text-ink uppercase">Paused: not taking orders right now</p>
+                <p class="bg-slip px-3 py-2 text-center font-sign text-lg tracking-wide text-ink uppercase">Paused: not taking orders right now</p>
             </div>
         {:else if closed}
             <div class="sign mt-4 flex items-center gap-2 !bg-pink-soft px-3 py-2.5">

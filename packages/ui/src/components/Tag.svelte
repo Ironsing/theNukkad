@@ -19,8 +19,8 @@
     const Icon = $derived(icon);
 
     const tones = {
-        cream: "bg-cream text-ink",
-        ink: "bg-ink text-cream",
+        cream: "bg-surface text-ink",
+        ink: "bg-navy text-cream",
         red: "bg-red text-white",
         pink: "bg-pink text-ink",
         accent: "bg-accent text-on-accent",

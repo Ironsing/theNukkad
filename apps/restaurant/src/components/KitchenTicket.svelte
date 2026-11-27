@@ -42,13 +42,13 @@
 <article
     class="relative overflow-hidden border-ink {quiet
         ? 'wobble border-2 bg-kraft-mid/70 opacity-85'
-        : 'sign !shadow-ink-lg'} {loud ? 'bg-white' : ''} {urgency === 'late' ? 'ring-4 ring-red' : ''}"
+        : 'sign !shadow-ink-lg'} {loud ? 'bg-slip' : ''} {urgency === 'late' ? 'ring-4 ring-red' : ''}"
 >
     <header
         class="flex items-center justify-between gap-3 px-4 py-2 {loud
             ? 'border-b-[3px] border-ink bg-accent text-on-accent'
             : ticket.stage === 'ready'
-              ? 'border-b-[3px] border-ink bg-ink text-cream'
+              ? 'border-b-[3px] border-ink bg-navy text-cream'
               : 'border-b-2 border-ink/40 text-ink'}"
     >
         <div class="min-w-0">
@@ -56,7 +56,7 @@
                 <p class="label flex items-center gap-1 opacity-90"><CalendarClock size={14} strokeWidth={3} /> Scheduled for</p>
                 <p class="font-sign text-2xl leading-none tracking-wide uppercase">{whenLabel(ticket.deadline, clock.now)}</p>
             {:else}
-                <p class="label opacity-90">Order · placed</p>
+                <p class="label opacity-90">Placed at</p>
                 <p class="font-sign text-3xl leading-none tabular-nums">{timeLabel(ticket.createdAt)}</p>
             {/if}
         </div>
@@ -106,7 +106,7 @@
         {/if}
 
         <div class="flex items-end justify-between gap-3 {quiet ? 'text-sm' : ''}">
-            <span class="label text-muted">{itemCount(ticket)} items</span>
+            <span class="label text-muted">{itemCount(ticket)} {itemCount(ticket) === 1 ? "item" : "items"}</span>
             <span class="font-sign leading-none text-ink tabular-nums {quiet ? 'text-xl' : 'text-3xl'}">{rupees(ticket.total)}</span>
         </div>
 

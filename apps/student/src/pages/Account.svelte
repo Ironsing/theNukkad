@@ -33,7 +33,7 @@
 </TopBar>
 
 <Page tabs>
-    <div class="relative mt-5 flex items-center gap-3 sign sign-print gingham p-4">
+    <div class="relative mt-5 flex items-center gap-3 sign sign-print gingham p-4 dark:bg-surface dark:[background-image:none]">
         <span class="flex size-14 shrink-0 items-center justify-center rounded-full border-[3px] border-ink bg-white font-sign text-3xl text-red">
             {email.charAt(0).toUpperCase() || "?"}
         </span>
@@ -41,7 +41,7 @@
             <p class="label text-ink-soft">Signed in as</p>
             <p class="truncate font-bold text-ink">{email || "..."}</p>
         </div>
-        <Stamp text="Student" tone="ink" tilt={8} class="absolute -top-3 -right-2 bg-cream" />
+        <Stamp text="Student" tone="ink" tilt={8} class="absolute -top-3 -right-2 bg-surface" />
     </div>
 
     <SectionHead title="Look" deva="रंग" />

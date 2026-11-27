@@ -31,7 +31,7 @@
         {addLabel}
     </button>
 {:else}
-    <div class="wobble inline-flex items-center border-[3px] border-ink bg-cream shadow-ink-sm" role="group" aria-label={name}>
+    <div class="wobble inline-flex items-center border-[3px] border-ink bg-surface shadow-ink-sm" role="group" aria-label={name}>
         <button
             type="button"
             onclick={() => set(value - 1)}

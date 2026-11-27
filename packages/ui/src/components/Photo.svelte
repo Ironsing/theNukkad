@@ -45,7 +45,7 @@
         role={alt ? "img" : undefined}
         aria-label={alt || undefined}
         aria-hidden={alt ? undefined : "true"}
-        class="flex items-center justify-center overflow-hidden bg-cream-2 text-ink/70 {className}"
+        class="flex items-center justify-center overflow-hidden bg-surface-2 text-ink/70 {className}"
     >
         {#if fallback === "letter"}
             <span class="font-sign text-[2.5em] leading-none">{initial}</span>

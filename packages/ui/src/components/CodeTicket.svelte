@@ -20,8 +20,8 @@
     const digits = $derived(code.split(""));
 </script>
 
-<div class="relative {size === 'lg' ? 'drop-shadow-[7px_7px_0_var(--ink)]' : 'drop-shadow-[3px_3px_0_var(--ink)]'}">
-    <div class="perforated relative overflow-hidden bg-cream {size === 'lg' ? 'px-5 pt-6 pb-6' : 'px-3 pt-3.5 pb-3.5'}">
+<div class="relative {size === 'lg' ? 'drop-shadow-[7px_7px_0_var(--shade)]' : 'drop-shadow-[3px_3px_0_var(--shade)]'}">
+    <div class="perforated relative overflow-hidden bg-surface dark:bg-surface-2 {size === 'lg' ? 'px-5 pt-6 pb-6' : 'px-3 pt-3.5 pb-3.5'}">
         <div class="flex items-center justify-between gap-3 {size === 'lg' ? 'mb-4' : 'mb-2'}">
             <span class="label text-ink {size === 'sm' ? '!text-[10px]' : ''}">Collection ticket</span>
             <span class="deva text-red {size === 'lg' ? 'text-xl' : 'text-sm'}" aria-hidden="true">नुक्कड़</span>

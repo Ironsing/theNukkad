@@ -31,10 +31,10 @@
     <span
         class="wobble-pill relative inline-block h-8 w-14 shrink-0 border-[3px] border-ink shadow-ink-sm transition-colors duration-200 {checked
             ? 'bg-accent'
-            : 'bg-cream-2'}"
+            : 'bg-surface-2'}"
     >
         <span
-            class="absolute top-0.5 left-0.5 size-5 rounded-full border-[3px] border-ink bg-cream transition-transform duration-300 ease-[var(--ease-spring)] group-active:scale-x-125 {checked
+            class="absolute top-0.5 left-0.5 size-5 rounded-full border-[3px] border-ink bg-surface dark:bg-white transition-transform duration-300 ease-[var(--ease-spring)] group-active:scale-x-125 {checked
                 ? 'translate-x-6'
                 : ''}"
         ></span>

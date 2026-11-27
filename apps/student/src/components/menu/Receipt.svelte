@@ -6,9 +6,9 @@
     let { ticket }: { ticket: Ticket } = $props();
 </script>
 
-<div class="drop-shadow-[4px_4px_0_var(--ink)]">
-    <section class="perforated bg-white px-4 py-5" aria-label="Receipt">
-        <p class="label mb-2 text-muted">Receipt · {ticket.restaurantName}</p>
+<div class="drop-shadow-[4px_4px_0_var(--shade)]">
+    <section class="perforated bg-slip px-4 py-5" aria-label="Receipt">
+        <p class="label mb-2 text-muted">Receipt from {ticket.restaurantName}</p>
         <ul class="flex flex-col gap-1.5">
             {#each ticket.lines as line (line.id)}
                 <li class="flex items-baseline gap-2 font-semibold text-ink">

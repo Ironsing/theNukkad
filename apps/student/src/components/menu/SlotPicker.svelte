@@ -32,8 +32,8 @@
                 aria-pressed={picked}
                 onclick={() => onslot(s.getTime())}
                 class="press wobble relative flex min-h-12 items-center justify-center border-[3px] border-ink px-1 font-sign text-[17px] tracking-wide uppercase {picked
-                    ? 'bg-accent text-on-accent shadow-[3px_3px_0_var(--ink)]'
-                    : 'bg-cream text-ink shadow-ink-sm'}"
+                    ? 'bg-accent text-on-accent shadow-[3px_3px_0_var(--shade)]'
+                    : 'bg-surface text-ink shadow-ink-sm'}"
             >
                 {timeLabel(s)}
                 {#if i === 0}

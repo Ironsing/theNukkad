@@ -72,7 +72,7 @@
                 type="search"
                 placeholder="Search dishes"
                 bind:value={query}
-                class="wobble block min-h-12 w-full border-[3px] border-ink bg-cream py-2 pr-3 pl-11 font-medium text-ink shadow-ink-sm placeholder:text-muted/70 focus:outline-none focus:border-red"
+                class="wobble block min-h-12 w-full border-[3px] border-ink bg-surface py-2 pr-3 pl-11 font-medium text-ink shadow-ink-sm placeholder:text-muted/70 focus:outline-none focus:border-red"
             />
         </label>
         <Button icon={Plus} onclick={() => openEditor(null)}>Add dish</Button>

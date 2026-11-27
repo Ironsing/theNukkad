@@ -24,7 +24,7 @@
     } = $props();
 
     const Icon = $derived(icon);
-    const tones = { cream: "bg-cream text-ink", accent: "bg-accent text-on-accent", ink: "bg-ink text-cream" };
+    const tones = { cream: "bg-surface text-ink", accent: "bg-accent text-on-accent", ink: "bg-navy text-cream" };
     const classes = $derived(
         `press relative inline-flex size-12 shrink-0 items-center justify-center rounded-full border-[3px] border-ink shadow-ink-sm ${tones[tone]} ${className}`,
     );

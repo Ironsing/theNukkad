@@ -45,7 +45,7 @@
                             type="button"
                             aria-label="Less prep time"
                             onclick={() => nudge(-5)}
-                            class="press flex size-11 items-center justify-center rounded-full border-[3px] border-ink bg-cream shadow-ink-sm"
+                            class="press flex size-11 items-center justify-center rounded-full border-[3px] border-ink bg-surface shadow-ink-sm"
                         >
                             <Minus size={18} strokeWidth={3.2} />
                         </button>
@@ -54,7 +54,7 @@
                             type="button"
                             aria-label="More prep time"
                             onclick={() => nudge(5)}
-                            class="press flex size-11 items-center justify-center rounded-full border-[3px] border-ink bg-cream shadow-ink-sm"
+                            class="press flex size-11 items-center justify-center rounded-full border-[3px] border-ink bg-surface shadow-ink-sm"
                         >
                             <Plus size={18} strokeWidth={3.2} />
                         </button>

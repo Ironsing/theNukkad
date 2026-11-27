@@ -34,7 +34,7 @@
                 <Photo
                     src={logoUrl(restaurant.id)}
                     alt={restaurant.name}
-                    class="wobble size-12 shrink-0 border-[3px] border-ink bg-cream"
+                    class="wobble size-12 shrink-0 border-[3px] border-ink bg-surface"
                 />
             {/if}
             <div class="min-w-0">
@@ -48,14 +48,14 @@
         </div>
 
         <div class="flex items-center gap-3">
-            <div class="wobble-pill flex border-[3px] border-ink bg-cream p-0.5 shadow-ink-sm" role="group" aria-label="Taking orders">
+            <div class="wobble-pill flex border-[3px] border-ink bg-surface p-0.5 shadow-ink-sm" role="group" aria-label="Taking orders">
                 <button
                     type="button"
                     aria-pressed={!paused}
                     onclick={() => paused && kitchen.setPaused(false)}
                     class="wobble-pill flex min-h-11 items-center gap-1 px-3.5 font-sign tracking-wide uppercase {paused
                         ? 'text-muted'
-                        : 'bg-ink text-cream'}"
+                        : 'bg-navy text-cream'}"
                 >
                     <Play size={16} strokeWidth={3} /> Open
                 </button>

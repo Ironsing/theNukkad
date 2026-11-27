@@ -164,7 +164,7 @@
                 </section>
             {:else if ticket.stage === "turnedDown" || ticket.stage === "missed"}
                 <section class="stripes sign p-1">
-                    <div class="flex flex-col items-center gap-2 bg-cream px-5 py-6 text-center">
+                    <div class="flex flex-col items-center gap-2 bg-surface px-5 py-6 text-center">
                         {#if ticket.stage === "turnedDown"}<Ban size={44} strokeWidth={2.4} class="text-red" />{:else}<Timer size={44} strokeWidth={2.4} class="text-red" />{/if}
                         <h2 class="text-3xl text-ink">{ticket.stage === "turnedDown" ? "Turned down" : "Not made"}</h2>
                         <p class="font-semibold text-muted">

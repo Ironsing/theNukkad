@@ -18,8 +18,8 @@
     } = $props();
 
     const ring = uid("ring");
-    const fills = { cream: "var(--cream)", red: "var(--red)", pink: "var(--pink)", ink: "var(--ink)" };
-    const inks = { cream: "var(--ink)", red: "var(--white)", pink: "var(--white)", ink: "var(--cream)" };
+    const fills = { cream: "var(--cream)", red: "var(--red)", pink: "var(--pink)", ink: "var(--navy)" };
+    const inks = { cream: "var(--navy)", red: "var(--white)", pink: "var(--white)", ink: "var(--cream)" };
     const rim = $derived(` ${text.toUpperCase()} ★ ${text.toUpperCase()} ★`);
 </script>
 

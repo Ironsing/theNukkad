@@ -60,12 +60,12 @@
     aria-label={label}
     tabindex="-1"
     onkeydown={key}
-    class="wobble relative grid border-[3px] border-ink bg-cream-2 p-1 shadow-ink-sm"
+    class="wobble relative grid border-[3px] border-ink bg-surface-2 p-1 shadow-ink-sm"
     style="grid-template-columns: repeat({options.length}, minmax(0, 1fr))"
 >
     <span
         aria-hidden="true"
-        class="wobble absolute top-1 bottom-1 left-1 bg-ink shadow-[2px_2px_0_var(--pink)] transition-transform duration-300 ease-[var(--ease-spring)]"
+        class="wobble absolute top-1 bottom-1 left-1 bg-navy shadow-[2px_2px_0_var(--pink)] transition-transform duration-300 ease-[var(--ease-spring)]"
         style="width: calc((100% - 0.5rem) / {options.length}); transform: translateX({index * 100}%)"
     ></span>
     {#each options as option (option.value)}

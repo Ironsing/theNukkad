@@ -96,7 +96,7 @@
 
 <form class="flex flex-col gap-5" onsubmit={save}>
     <div class="flex items-center gap-4">
-        <label class="press wobble relative block size-24 shrink-0 cursor-pointer border-[3px] border-ink bg-cream shadow-ink">
+        <label class="press wobble relative block size-24 shrink-0 cursor-pointer border-[3px] border-ink bg-surface shadow-ink">
             {#if preview}
                 <img src={preview} alt="New logo" class="size-full object-cover" />
             {:else}

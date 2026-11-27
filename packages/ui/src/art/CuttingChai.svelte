@@ -14,7 +14,7 @@
             <path class="animate-steam" style="animation-delay: 1.1s" d="M29 18 c5 -5 -5 -8 0 -14" />
         </g>
     {/if}
-    <g stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
         <path d="M6 22 L42 22 L37 60 L11 60 Z" fill="var(--white)" />
         {#if full}
             <path d="M8.2 30 L39.8 30 L37 60 L11 60 Z" fill="#b5793f" stroke="none" />

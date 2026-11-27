@@ -139,7 +139,7 @@
                 <span
                     class="wobble flex h-20 w-16 items-center justify-center border-[3px] font-sign text-6xl {digits[i]
                         ? 'border-ink bg-white text-ink'
-                        : 'border-dashed border-ink/50 bg-cream-2 text-ink/30'} {i === digits.length && !found ? 'border-red' : ''}"
+                        : 'border-dashed border-ink/50 bg-surface-2 text-ink/30'} {i === digits.length && !found ? 'border-red' : ''}"
                 >
                     {digits[i] ?? ""}
                 </span>
@@ -171,7 +171,7 @@
 
                 <CodeTicket size="sm" code={view.otp} from={kitchen.restaurant?.name ?? "Kitchen"} />
 
-                <div class="sign bg-white px-4 py-3">
+                <div class="sign bg-slip px-4 py-3">
                     <div class="mb-2 flex items-center justify-between gap-2">
                         <Tag tone={view.kind === "order" ? "ink" : "accent"}>{view.kind === "order" ? "Order" : "Scheduled"}</Tag>
                         {#if view.due}<span class="label text-ink">{whenLabel(view.due)}</span>{/if}
@@ -222,8 +222,8 @@
         justify-content: center;
         border: 3px solid var(--ink);
         border-radius: 14px 18px 12px 16px / 16px 12px 18px 14px;
-        background: var(--white);
-        box-shadow: 4px 4px 0 var(--ink);
+        background: var(--slip);
+        box-shadow: 4px 4px 0 var(--shade);
         color: var(--ink);
         font-family: var(--font-sign);
         font-size: 2.6rem;
@@ -232,7 +232,7 @@
 
     .key:active:not(:disabled) {
         transform: translate(3px, 3px);
-        box-shadow: 1px 1px 0 var(--ink);
+        box-shadow: 1px 1px 0 var(--shade);
     }
 
     .key:disabled {

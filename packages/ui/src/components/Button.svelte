@@ -33,8 +33,8 @@
 
     const variants = {
         primary: "bg-accent text-on-accent border-[3px] border-ink shadow-print press",
-        secondary: "bg-cream text-ink border-[3px] border-ink shadow-ink press",
-        ink: "bg-ink text-cream border-[3px] border-ink shadow-[4px_4px_0_var(--red)] press",
+        secondary: "bg-surface text-ink border-[3px] border-ink shadow-ink press",
+        ink: "bg-navy text-cream border-[3px] border-ink shadow-[4px_4px_0_var(--red)] press",
         danger: "stripes text-ink border-[3px] border-ink shadow-ink press [&>span]:bg-white [&>span]:px-1.5 [&>span]:rounded",
         ghost: "text-ink underline decoration-[3px] decoration-pink underline-offset-4 hover:decoration-red active:scale-95 transition",
     };

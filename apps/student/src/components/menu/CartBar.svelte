@@ -14,10 +14,10 @@
             class="press sign-print animate-pop pointer-events-auto flex w-full max-w-md items-center justify-between gap-3 !bg-accent px-4 py-3 text-on-accent"
         >
             <span class="flex items-center gap-2.5">
-                <span class="relative flex size-9 items-center justify-center rounded-full border-2 border-ink bg-cream text-ink">
+                <span class="relative flex size-9 items-center justify-center rounded-full border-2 border-ink bg-surface text-ink">
                     <ShoppingBag size={18} strokeWidth={2.8} />
                 </span>
-                <span class="font-sign text-xl tracking-wide uppercase">View cart · {count} {count === 1 ? "item" : "items"}</span>
+                <span class="font-sign text-xl tracking-wide uppercase">View cart ({count})</span>
             </span>
             <span class="font-sign text-xl">{rupees(groupTotal(group))}</span>
         </a>

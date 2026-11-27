@@ -194,10 +194,10 @@
             </section>
         </div>
 
-        <div class="fixed inset-x-0 bottom-0 z-30 flex justify-center border-t-[3px] border-ink bg-cream px-4 pt-3" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom))">
+        <div class="fixed inset-x-0 bottom-0 z-30 flex justify-center border-t-[3px] border-ink bg-surface px-4 pt-3" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom))">
             <div class="w-full max-w-md">
                 <Button full size="lg" disabled={!canPlace} onclick={() => (confirming = true)}>
-                    {mode === "asap" ? "Place order" : "Request preorder"} · {rupees(groupTotal(group))}
+                    {mode === "asap" ? "Place order" : "Request preorder"}: {rupees(groupTotal(group))}
                 </Button>
             </div>
         </div>

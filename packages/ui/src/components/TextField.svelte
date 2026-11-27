@@ -23,7 +23,7 @@
     const describedBy = $derived(error ? `${id}-error` : hint ? `${id}-hint` : undefined);
 
     const field = $derived(
-        `wobble block w-full border-[3px] bg-cream px-4 py-3 text-base font-medium text-ink placeholder:text-muted/70 shadow-[inset_2px_2px_0_var(--cream-2)] transition focus:outline-none focus:shadow-[0_0_0_4px_var(--pink-soft),3px_3px_0_var(--red)] disabled:opacity-50 ${
+        `wobble block w-full border-[3px] bg-surface px-4 py-3 text-base font-medium text-ink placeholder:text-muted/70 shadow-[inset_2px_2px_0_var(--surface-2)] transition focus:outline-none focus:shadow-[0_0_0_4px_var(--pink-soft),3px_3px_0_var(--red)] disabled:opacity-50 ${
             error ? "border-red" : "border-ink focus:border-red"
         } ${className}`,
     );

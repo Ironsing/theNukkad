@@ -37,7 +37,7 @@
         <text y="7" text-anchor="middle" fill="var(--white)" font-family="var(--font-deva)" font-size="19">नुक्कड़</text>
     </g>
 
-    <g filter="url(#{rough})" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g filter="url(#{rough})" stroke="var(--navy)" stroke-linecap="round" stroke-linejoin="round" fill="none">
         <!-- towel slung over the counter -->
         <path d="M22 176 C40 170 74 172 92 178 L98 250 C78 258 44 256 18 250 Z" fill="url(#{towel})" stroke-width="4" />
 

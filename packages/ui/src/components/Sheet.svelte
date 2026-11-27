@@ -70,7 +70,7 @@
             aria-labelledby={titleId}
             tabindex="-1"
             transition:fly={{ y: 480, duration: 280 }}
-            class="relative flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[22px] border-[3px] border-b-0 border-ink bg-cream shadow-[0_-6px_0_var(--ink)] outline-none"
+            class="relative flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[22px] border-[3px] border-b-0 border-ink bg-surface shadow-[0_-6px_0_var(--shade)] outline-none"
         >
             <Awning class="shrink-0" />
             <div class="flex items-center gap-3 px-5 pt-3 pb-2">
@@ -82,7 +82,7 @@
             </div>
             {#if footer}
                 <div
-                    class="shrink-0 border-t-[3px] border-ink bg-cream-2 px-5 pt-4"
+                    class="shrink-0 border-t-[3px] border-ink bg-surface-2 px-5 pt-4"
                     style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))"
                 >
                     {@render footer()}
