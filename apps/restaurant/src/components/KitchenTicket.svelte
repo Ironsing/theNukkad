@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { CalendarClock, Check, Hourglass, Undo2, X, Zap } from "@lucide/svelte";
+    import { Check, X } from "@lucide/svelte";
     import { rupees } from "@thenukkad/core";
-    import { Button, ConfirmSheet, Stamp, Tag, agoLabel, clock, timeLabel, whenLabel } from "@thenukkad/ui";
+    import { Button, ConfirmSheet, agoLabel, clock, dayLabel, timeLabel, whenLabel } from "@thenukkad/ui";
     import { itemCount, kitchen, type Ticket } from "../lib/kitchen.svelte";
     import Lines from "./Lines.svelte";
     import ReadyButton from "./ReadyButton.svelte";
@@ -11,26 +11,49 @@
     let busy = $state(false);
     let declining = $state(false);
 
-    const quiet = $derived(["handedOver", "turnedDown", "missed", "awaitingPayment"].includes(ticket.stage));
-    const loud = $derived(ticket.stage === "toMake" || ticket.stage === "needsAnswer");
+    const now = $derived(clock.now);
     const scheduled = $derived(ticket.kind === "preorder");
+    const due = $derived(kitchen.isDue(ticket));
+    const late = $derived(ticket.stage === "toMake" && ticket.deadline !== null && now.getTime() > Date.parse(ticket.deadline));
 
-    const urgency = $derived.by(() => {
-        if (ticket.stage !== "toMake" || ticket.deadline === null) {
-            return null;
+    const band = $derived.by(() => {
+        switch (ticket.stage) {
+            case "toMake":
+                if (!scheduled) return "bg-navy text-cream";
+                return due ? "bg-red text-white" : "bg-kraft-mid text-navy";
+            case "ready":
+                return "bg-pink text-navy";
+            case "needsAnswer":
+                return "bg-navy text-cream";
+            default:
+                return "bg-surface-2 text-ink";
         }
-
-        const at = clock.now.getTime();
-        const start = kitchen.startBy(ticket);
-
-        if (at > Date.parse(ticket.deadline)) {
-            return "late";
-        }
-
-        return start !== null && at >= start.getTime() ? "now" : "wait";
     });
 
-    const handedMs = $derived(ticket.stage === "handedOver" ? kitchen.handedAt(ticket) : null);
+    const when = $derived.by(() => {
+        if (!scheduled || ticket.deadline === null) {
+            return `Placed ${timeLabel(ticket.createdAt)}`;
+        }
+
+        return `For ${dayLabel(ticket.deadline, now) === "Today" ? timeLabel(ticket.deadline) : whenLabel(ticket.deadline, now)}`;
+    });
+
+    const status = $derived.by(() => {
+        switch (ticket.stage) {
+            case "toMake":
+                if (!scheduled) return agoLabel(ticket.createdAt, now);
+                if (late) return "Late";
+                return due ? "Start now" : `Start by ${timeLabel(kitchen.startBy(ticket)!)}`;
+            case "ready":
+                return `Ready ${agoLabel(ticket.readyAt ?? ticket.createdAt, now)}`;
+            case "needsAnswer":
+                return "Needs an answer";
+            case "awaitingPayment":
+                return "Not paid yet";
+            default:
+                return "";
+        }
+    });
 
     async function ready() {
         busy = true;
@@ -40,75 +63,38 @@
 </script>
 
 <article
-    class="relative overflow-hidden border-ink {quiet
-        ? 'wobble border-2 bg-kraft-mid/70 opacity-85'
-        : 'sign !shadow-ink-lg'} {loud ? 'bg-slip' : ''} {urgency === 'late' ? 'ring-4 ring-red' : ''}"
+    class="overflow-hidden rounded-xl border-2 border-ink bg-surface shadow-[3px_3px_0_var(--shade)] {late
+        ? 'outline-4 outline-offset-2 outline-red'
+        : ''}"
 >
-    <header
-        class="flex items-center justify-between gap-3 px-4 py-2 {loud
-            ? 'border-b-[3px] border-ink bg-accent text-on-accent'
-            : ticket.stage === 'ready'
-              ? 'border-b-[3px] border-ink bg-navy text-cream'
-              : 'border-b-2 border-ink/40 text-ink'}"
-    >
-        <div class="min-w-0">
-            {#if scheduled && ticket.deadline}
-                <p class="label flex items-center gap-1 opacity-90"><CalendarClock size={14} strokeWidth={3} /> Scheduled for</p>
-                <p class="font-sign text-2xl leading-none tracking-wide uppercase">{whenLabel(ticket.deadline, clock.now)}</p>
-            {:else}
-                <p class="label opacity-90">Placed at</p>
-                <p class="font-sign text-3xl leading-none tabular-nums">{timeLabel(ticket.createdAt)}</p>
-            {/if}
-        </div>
-        <div class="shrink-0 text-right">
-            {#if scheduled}
-                <p class="label opacity-90">Placed</p>
-                <p class="font-sign text-lg leading-none">{timeLabel(ticket.createdAt)}</p>
-            {:else}
-                <p class="font-sign text-xl leading-none tracking-wide uppercase">{agoLabel(ticket.createdAt, clock.now)}</p>
-            {/if}
-        </div>
+    <header class="flex items-center justify-between gap-3 border-b-2 border-ink px-4 py-2.5 {band}">
+        <p class="font-sign text-2xl leading-none tracking-wide uppercase">{when}</p>
+        <p
+            class="shrink-0 font-sign text-xl leading-none tracking-wide uppercase {late
+                ? 'rounded-md bg-white px-2 py-1 text-red'
+                : ''}"
+        >
+            {status}
+        </p>
     </header>
 
-    <div class="flex flex-col gap-3 px-4 py-4">
-        {#if urgency === "late"}
-            <div class="stripes -mx-1 flex items-center justify-center border-2 border-ink py-1">
-                <span class="bg-white px-3 font-sign text-2xl tracking-wider text-red uppercase">Late! was due {timeLabel(ticket.deadline!)}</span>
-            </div>
-        {:else if urgency === "now"}
-            <div class="flex items-center gap-2 border-[3px] border-ink bg-red px-3 py-1.5 text-white">
-                <Zap size={26} strokeWidth={3.4} />
-                <span class="font-sign text-3xl tracking-wider uppercase">Start now</span>
-            </div>
-        {:else if urgency === "wait"}
-            <p class="label flex items-center gap-1.5 text-base text-ink">
-                <Hourglass size={16} strokeWidth={3} /> Start by {timeLabel(kitchen.startBy(ticket)!)}
-            </p>
-        {/if}
-
+    <div class="flex flex-col gap-4 p-4">
         {#if ticket.stage === "awaitingPayment"}
-            <Tag tone="kraft" icon={Hourglass}>Awaiting payment: don't start yet</Tag>
-        {:else if ticket.stage === "turnedDown"}
-            <Tag tone="kraft" icon={X}>Turned down</Tag>
-        {:else if ticket.stage === "missed"}
-            <Tag tone="kraft">Missed</Tag>
+            <p class="font-semibold text-muted">Don't start until the student pays.</p>
         {/if}
 
-        <Lines lines={ticket.lines} notes={ticket.notes} size={quiet ? "small" : "big"} />
+        <Lines lines={ticket.lines} notes={ticket.notes} />
 
         {#if ticket.stage === "ready" && ticket.otp}
-            <div class="flex items-center justify-between gap-3 border-t-[3px] border-dashed border-ink/50 pt-3">
-                <span class="label text-ink">Code</span>
-                <span class="gingham wobble border-[3px] border-ink px-3 py-0.5 font-sign text-6xl leading-none tracking-[0.12em] text-ink">
-                    <span class="rounded bg-cream px-2">{ticket.otp}</span>
-                </span>
+            <div class="flex items-center justify-between gap-3 rounded-lg border-2 border-ink bg-white px-4 py-2 text-navy">
+                <span class="font-semibold">Code</span>
+                <span class="font-sign text-5xl leading-none tracking-[0.18em] tabular-nums">{ticket.otp}</span>
             </div>
         {/if}
 
-        <div class="flex items-end justify-between gap-3 {quiet ? 'text-sm' : ''}">
-            <span class="label text-muted">{itemCount(ticket)} {itemCount(ticket) === 1 ? "item" : "items"}</span>
-            <span class="font-sign leading-none text-ink tabular-nums {quiet ? 'text-xl' : 'text-3xl'}">{rupees(ticket.total)}</span>
-        </div>
+        <p class="text-[15px] font-semibold text-muted">
+            {itemCount(ticket)} {itemCount(ticket) === 1 ? "item" : "items"}, {rupees(ticket.total)}
+        </p>
 
         {#if ticket.stage === "toMake"}
             <ReadyButton {busy} onconfirm={ready} />
@@ -118,19 +104,14 @@
                 <Button size="lg" icon={Check} onclick={() => kitchen.answer(ticket, true)}>Accept</Button>
             </div>
         {:else if ticket.stage === "ready"}
-            <Button variant="ink" size="lg" full icon={Check} onclick={() => kitchen.handOver(ticket)}>Handed over</Button>
-        {:else if ticket.stage === "handedOver"}
-            <div class="flex items-center justify-between gap-3">
-                <Stamp text="Handed over" sub={handedMs ? timeLabel(new Date(handedMs)) : undefined} tone="ink" tilt={-4} />
-                <Button variant="ghost" size="sm" icon={Undo2} onclick={() => kitchen.undoHandOver(ticket)}>Undo</Button>
-            </div>
+            <Button variant="secondary" size="lg" full icon={Check} onclick={() => kitchen.handOver(ticket)}>Handed over</Button>
         {/if}
     </div>
 </article>
 
 <ConfirmSheet
     bind:open={declining}
-    title="Turn this one down?"
+    title="Turn this order down?"
     confirmLabel="Turn down"
     cancelLabel="Keep it"
     danger
@@ -139,5 +120,5 @@
         void kitchen.answer(ticket, false);
     }}
 >
-    The student will see that you couldn't take their scheduled order. This can't be undone.
+    The student will see that you can't make it. You can't undo this.
 </ConfirmSheet>

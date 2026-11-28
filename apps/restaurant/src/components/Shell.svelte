@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
-    import { CalendarClock, ClipboardList, Hash, Pause, Play, UserRound, UtensilsCrossed } from "@lucide/svelte";
+    import { CalendarClock, ClipboardList, Hash, UserRound, UtensilsCrossed } from "@lucide/svelte";
     import { logoUrl } from "@thenukkad/core";
     import { Button, ConfirmSheet, Photo, TabBar, openLabel, openState } from "@thenukkad/ui";
     import { kitchen } from "../lib/kitchen.svelte";
@@ -22,73 +22,81 @@
         { href: "#/menu", label: "Menu", icon: UtensilsCrossed, match: "menu" },
         { href: "#/account", label: "Account", icon: UserRound, match: "account" },
     ]);
+
+    function flip() {
+        if (paused) {
+            void kitchen.setPaused(false);
+        } else {
+            pausing = true;
+        }
+    }
 </script>
 
 <header
-    class="sticky top-0 z-30 border-b-[3px] border-ink bg-kraft/90 px-4 pb-3 backdrop-blur-md"
+    class="sticky top-0 z-30 border-b-2 border-ink bg-kraft px-4 pb-3"
     style="padding-top: calc(0.75rem + env(safe-area-inset-top))"
 >
-    <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-3">
-        <div class="flex min-w-0 flex-1 items-center gap-3">
+    <div class="mx-auto flex max-w-6xl items-center gap-3">
+        {#if restaurant}
+            <Photo
+                src={logoUrl(restaurant.id)}
+                alt=""
+                class="size-11 shrink-0 rounded-lg border-2 border-ink bg-surface"
+            />
+        {/if}
+        <div class="min-w-0 flex-1">
+            <h1 class="truncate text-3xl leading-none text-ink">{restaurant?.name ?? "Kitchen"}</h1>
             {#if restaurant}
-                <Photo
-                    src={logoUrl(restaurant.id)}
-                    alt={restaurant.name}
-                    class="wobble size-12 shrink-0 border-[3px] border-ink bg-surface"
-                />
+                <p class="truncate text-[15px] font-semibold text-muted">
+                    {paused ? "Paused" : openLabel(openState(restaurant))}
+                </p>
             {/if}
-            <div class="min-w-0">
-                <h1 class="truncate text-3xl leading-none text-ink">{restaurant?.name ?? "Kitchen"}</h1>
-                {#if restaurant}
-                    <p class="hand -mt-0.5 truncate text-[15px] leading-tight text-muted">
-                        {openLabel(openState(restaurant))}
-                    </p>
-                {/if}
-            </div>
         </div>
 
-        <div class="flex items-center gap-3">
-            <div class="wobble-pill flex border-[3px] border-ink bg-surface p-0.5 shadow-ink-sm" role="group" aria-label="Taking orders">
-                <button
-                    type="button"
-                    aria-pressed={!paused}
-                    onclick={() => paused && kitchen.setPaused(false)}
-                    class="wobble-pill flex min-h-11 items-center gap-1 px-3.5 font-sign tracking-wide uppercase {paused
-                        ? 'text-muted'
-                        : 'bg-navy text-cream'}"
+        {#if restaurant}
+            <button
+                type="button"
+                role="switch"
+                aria-checked={!paused}
+                onclick={flip}
+                aria-label="Taking orders" class="flex min-h-12 shrink-0 items-center gap-2 rounded-full border-2 border-ink bg-surface py-1.5 pr-1.5 pl-4 shadow-[2px_2px_0_var(--shade)]"
+            >
+                <span class="font-semibold text-ink"><span class="hidden sm:inline">Taking orders</span><span class="sm:hidden">{paused ? "Paused" : "Open"}</span></span>
+                <span
+                    class="relative h-8 w-14 rounded-full border-2 border-ink transition-colors {paused ? 'bg-kraft-mid' : 'bg-veg'}"
+                    aria-hidden="true"
                 >
-                    <Play size={16} strokeWidth={3} /> Open
-                </button>
-                <button
-                    type="button"
-                    aria-pressed={paused}
-                    onclick={() => !paused && (pausing = true)}
-                    class="wobble-pill flex min-h-11 items-center gap-1 px-3.5 font-sign tracking-wide uppercase {paused
-                        ? 'bg-red text-white'
-                        : 'text-muted'}"
-                >
-                    <Pause size={16} strokeWidth={3} /> Paused
-                </button>
-            </div>
-            <Button size="md" icon={Hash} onclick={() => (checking = true)}>Check code</Button>
+                    <span
+                        class="absolute top-0.5 left-0.5 size-6 rounded-full border-2 border-ink bg-white transition-transform {paused
+                            ? ''
+                            : 'translate-x-6'}"
+                    ></span>
+                </span>
+            </button>
+        {/if}
+
+        <div class="hidden shrink-0 md:block">
+            <Button size="lg" icon={Hash} onclick={() => (checking = true)}>Check code</Button>
         </div>
     </div>
 </header>
 
 {#if paused}
-    <div class="stripes border-b-[3px] border-ink">
-        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
-            <p class="bg-white px-2 font-sign text-xl tracking-wide text-red uppercase">
-                Paused: students can't order right now
-            </p>
-            <Button size="sm" variant="ink" icon={Play} onclick={() => kitchen.setPaused(false)}>Open again</Button>
+    <div class="border-b-2 border-ink bg-red text-white">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+            <p class="text-lg font-bold">Paused. Students can't place orders.</p>
+            <Button size="sm" variant="ink" onclick={() => kitchen.setPaused(false)}>Open again</Button>
         </div>
     </div>
 {/if}
 
-<main class="mx-auto max-w-5xl px-4 pt-5" style="padding-bottom: calc(8rem + env(safe-area-inset-bottom))">
+<main class="mx-auto max-w-6xl px-4 pt-4 pb-[calc(11rem+env(safe-area-inset-bottom))] md:pb-[calc(7rem+env(safe-area-inset-bottom))]">
     {@render children()}
 </main>
+
+<div class="fixed right-4 z-40 md:hidden" style="bottom: calc(5.75rem + env(safe-area-inset-bottom))">
+    <Button size="lg" icon={Hash} onclick={() => (checking = true)}>Check code</Button>
+</div>
 
 <TabBar {items} {active} />
 
@@ -105,5 +113,5 @@
         void kitchen.setPaused(true);
     }}
 >
-    Students won't be able to place new orders until you open again. Orders already in the queue stay.
+    Students can't place new orders until you switch this back on. Orders you already have stay.
 </ConfirmSheet>

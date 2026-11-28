@@ -34,7 +34,7 @@
                     <Icon size={21} strokeWidth={on ? 3 : 2.4} />
                     <span>{item.label}</span>
                     {#if item.badge}
-                        <span class="absolute top-1 right-[22%] flex size-3 rounded-full border-2 border-ink bg-red">
+                        <span class="absolute top-1 right-[22%] flex size-3 rounded-full border-2 border-ink {on ? 'bg-white' : 'bg-red'}">
                             <span class="sr-only">
                                 {typeof item.badge === "number" ? `${item.badge} new` : "New activity"}
                             </span>

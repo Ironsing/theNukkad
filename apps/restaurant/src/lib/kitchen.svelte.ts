@@ -9,6 +9,7 @@ import {
     type Preorder,
     type Restaurant,
 } from '@thenukkad/core';
+import { untrack } from 'svelte';
 import { MarkedSet, Persisted, buzz, chime, clock, friendly, isPaid, keepAwake, toasts, whenVisible } from '@thenukkad/ui';
 
 export type Stage =
@@ -108,12 +109,27 @@ class Kitchen {
         return this.preorders.map((p) => preorderTicket(p, at));
     });
 
-    newOrders = $derived(this.orderTickets.filter((t) => t.stage === 'toMake').length);
+    // The live queue: walk-up orders, plus paid scheduled ones whose start-by time has come.
+    cooking = $derived(
+        [...this.orderTickets, ...this.preorderTickets]
+            .filter((t) => (t.kind === 'order' ? t.stage === 'toMake' : this.isDue(t)))
+            .sort((a, b) => queuedAt(a, this) - queuedAt(b, this)),
+    );
+
+    ready = $derived(
+        [...this.orderTickets, ...this.preorderTickets]
+            .filter((t) => t.stage === 'ready')
+            .sort((a, b) => Date.parse(a.readyAt ?? a.createdAt) - Date.parse(b.readyAt ?? b.createdAt)),
+    );
+
+    newOrders = $derived(this.cooking.length);
     needsAnswer = $derived(this.preorderTickets.filter((t) => t.stage === 'needsAnswer').length);
 
     #started = false;
     #stops: (() => void)[] = [];
     #seen = new Set<string>();
+    #dueSeen = new Set<string>();
+    #dueSeeded = false;
 
     async start() {
         if (this.#started) {
@@ -126,6 +142,13 @@ class Kitchen {
             incomingPreorders.subscribe(() => void this.refresh()),
             whenVisible(() => void this.refresh()),
             keepAwake(),
+            $effect.root(() => {
+                $effect(() => {
+                    const due = this.cooking.filter((t) => t.kind === 'preorder').map((t) => t.id);
+
+                    untrack(() => this.#announceDue(due));
+                });
+            }),
         ];
 
         try {
@@ -142,6 +165,8 @@ class Kitchen {
         this.#stops = [];
         this.#started = false;
         this.#seen.clear();
+        this.#dueSeen.clear();
+        this.#dueSeeded = false;
         this.restaurant = undefined;
         this.orders = [];
         this.preorders = [];
@@ -203,6 +228,31 @@ class Kitchen {
         if (asks > 0) {
             toasts.show(asks === 1 ? 'New scheduled order to answer.' : `${asks} scheduled orders to answer.`, 'info', 4500);
         }
+    }
+
+    #announceDue(ids: string[]) {
+        if (!this.loaded) {
+            return;
+        }
+
+        const fresh = ids.filter((id) => !this.#dueSeen.has(id));
+        fresh.forEach((id) => this.#dueSeen.add(id));
+
+        if (!this.#dueSeeded) {
+            this.#dueSeeded = true;
+            return;
+        }
+
+        if (fresh.length === 0) {
+            return;
+        }
+
+        if (this.sound.value) {
+            chime();
+        }
+
+        buzz([200, 80, 200]);
+        toasts.show(fresh.length === 1 ? 'Time to start a scheduled order.' : `Time to start ${fresh.length} scheduled orders.`, 'info', 6000);
     }
 
     async setPaused(paused: boolean) {
@@ -271,12 +321,22 @@ class Kitchen {
         return handed.at(`${t.kind}:${t.id}`);
     }
 
+    isDue(t: Ticket): boolean {
+        const start = this.startBy(t);
+
+        return t.kind === 'preorder' && t.stage === 'toMake' && start !== null && start.getTime() <= clock.now.getTime();
+    }
+
     startBy(t: Ticket): Date | null {
         return t.deadline ? new Date(Date.parse(t.deadline) - this.prepMinutes.value * 60_000) : null;
     }
 }
 
 export const kitchen = new Kitchen();
+
+function queuedAt(t: Ticket, k: Kitchen): number {
+    return t.kind === 'order' ? Date.parse(t.createdAt) : (k.startBy(t)?.getTime() ?? 0);
+}
 
 export function itemCount(t: Ticket): number {
     return t.lines.reduce((n, l) => n + l.quantity, 0);

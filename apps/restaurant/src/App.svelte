@@ -2,7 +2,7 @@
     import Router, { replace, router } from "svelte-spa-router";
     import { wrap } from "svelte-spa-router/wrap";
     import { redirectSignedInTo, requireSignedIn, supabase } from "@thenukkad/core";
-    import { Backdrop, ForgotPassword, NewPassword, Toaster } from "@thenukkad/ui";
+    import { ForgotPassword, NewPassword, Toaster } from "@thenukkad/ui";
     import { kitchen } from "./lib/kitchen.svelte";
     import Login from "./pages/Login.svelte";
     import Setup from "./pages/Setup.svelte";
@@ -54,5 +54,4 @@
 </script>
 
 <Router {routes} restoreScrollState={true} />
-<Backdrop />
 <Toaster />

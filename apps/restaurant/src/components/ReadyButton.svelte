@@ -26,15 +26,15 @@
     type="button"
     onclick={tap}
     disabled={busy}
-    class="press wobble relative flex min-h-16 w-full items-center justify-center gap-2 overflow-hidden border-[3px] border-ink font-sign text-3xl tracking-wide uppercase disabled:opacity-60 {armed
-        ? 'bg-navy text-cream shadow-[4px_4px_0_var(--red)]'
-        : 'bg-accent text-on-accent shadow-print'}"
+    class="press relative flex min-h-16 w-full items-center justify-center gap-2 overflow-hidden rounded-xl border-2 border-ink font-sign text-2xl tracking-wide uppercase shadow-[3px_3px_0_var(--shade)] disabled:opacity-60 {armed
+        ? 'bg-navy text-cream'
+        : 'bg-red text-white'}"
 >
     {#if armed}
-        <Check size={28} strokeWidth={3.4} /> Tap again to confirm
+        <Check size={26} strokeWidth={3} /> Tap again to confirm
         <span class="absolute inset-x-0 bottom-0 h-1.5 origin-left bg-red" style="animation: shrink 3s linear forwards"></span>
     {:else}
-        <BellRing size={28} strokeWidth={3} /> Mark ready
+        <BellRing size={26} strokeWidth={2.6} /> Mark ready
     {/if}
 </button>
 

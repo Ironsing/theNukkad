@@ -6,3 +6,63 @@
   --accent: var(--red);
   --on-accent: var(--white);
 }
+
+/* Same palette as the student app, minus the ornament: the kitchen reads this from across a counter.
+   Unlayered on purpose, so it beats the shared kit's component and utility layers. */
+body {
+  font-size: 17px;
+}
+
+.wobble,
+.sign {
+  border-radius: 12px;
+}
+
+.wobble-pill {
+  border-radius: 999px;
+}
+
+.sign {
+  border-width: 2px;
+  box-shadow: 3px 3px 0 var(--shade);
+}
+
+.shadow-print {
+  box-shadow: 3px 3px 0 var(--shade);
+}
+
+.press:active:not(:disabled) {
+  box-shadow: 1px 1px 0 var(--shade);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.hand {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+.stripes,
+.dark .stripes {
+  background-image: none;
+  background-color: var(--red);
+}
+
+.stripes > span {
+  background: transparent;
+  color: var(--white);
+}
+
+nav [aria-current='page'] {
+  rotate: none;
+  translate: none;
+}
+
+/* The shared sheet opens with an awning. */
+[role='dialog'] > svg:first-child {
+  display: none;
+}
