@@ -10,8 +10,8 @@
         children,
     }: {
         code: string;
-        // Printed on the stub, like the issuing station.
-        from: string;
+        // Printed on the stub, like the issuing station. Leave it out where the page already names the stall.
+        from?: string;
         size?: "sm" | "lg";
         stamp?: boolean;
         children?: Snippet;
@@ -44,6 +44,7 @@
 
         </div>
 
+        {#if from}
         <div class="{size === 'lg' ? 'mt-6 border-t-[3px] pt-3' : 'mt-2 border-t-2 pt-1.5'} flex items-center justify-between gap-3 border-dashed border-ink/40">
             <span class="truncate font-sign uppercase {size === 'lg' ? 'text-lg' : 'text-xs'}">{from}</span>
             {#if stamp && size === "lg"}
@@ -52,6 +53,7 @@
                 <span class="halftone-red h-5 w-14 shrink-0 opacity-70" aria-hidden="true"></span>
             {/if}
         </div>
+        {/if}
 
         {@render children?.()}
     </div>

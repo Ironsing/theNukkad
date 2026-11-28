@@ -1,8 +1,7 @@
 <script lang="ts">
-    import { Check, X } from "@lucide/svelte";
-    import { rupees } from "@thenukkad/core";
+    import { Check, Play, X } from "@lucide/svelte";
     import { Button, ConfirmSheet, agoLabel, clock, dayLabel, timeLabel } from "@thenukkad/ui";
-    import { itemCount, kitchen, type Ticket } from "../lib/kitchen.svelte";
+    import { kitchen, type Ticket } from "../lib/kitchen.svelte";
     import Lines from "./Lines.svelte";
     import ReadyButton from "./ReadyButton.svelte";
 
@@ -30,22 +29,17 @@
         }
     });
 
-    const when = $derived.by(() => {
-        if (!scheduled || ticket.deadline === null) {
-            return `Placed ${timeLabel(ticket.createdAt)}`;
-        }
-
-        return `For ${timeLabel(ticket.deadline)}`;
-    });
+    // One line per card: how long it has waited, or when it is wanted, and what to do about it.
+    const when = $derived(
+        scheduled && ticket.deadline ? `For ${timeLabel(ticket.deadline)}` : agoLabel(ticket.createdAt, now),
+    );
 
     const status = $derived.by(() => {
         switch (ticket.stage) {
             case "toMake":
-                if (!scheduled) return agoLabel(ticket.createdAt, now);
+                if (!scheduled) return "";
                 if (late) return "Late";
                 return due ? "Start now" : `Start by ${timeLabel(kitchen.startBy(ticket)!)}`;
-            case "ready":
-                return `Ready ${agoLabel(ticket.readyAt ?? ticket.createdAt, now)}`;
             case "needsAnswer":
                 return ticket.deadline ? dayLabel(ticket.deadline, now) : "";
             case "awaitingPayment":
@@ -67,37 +61,31 @@
         ? 'outline-4 outline-offset-2 outline-red'
         : ''}"
 >
-    <header class="flex items-center justify-between gap-3 border-b-2 border-ink px-4 py-2.5 {band}">
-        <p class="font-sign text-2xl leading-none tracking-wide uppercase">{when}</p>
-        <p
-            class="shrink-0 font-sign text-xl leading-none tracking-wide uppercase {late
-                ? 'rounded-md bg-white px-2 py-1 text-red'
-                : ''}"
-        >
-            {status}
-        </p>
+    <header class="flex min-h-14 items-center justify-between gap-3 border-b-2 border-ink px-4 py-2.5 {band}">
+        {#if ticket.stage === "ready" && ticket.otp}
+            <p class="font-sign text-xl leading-none tracking-wide uppercase">Code</p>
+            <p class="font-sign text-5xl leading-none tracking-[0.18em] tabular-nums">{ticket.otp}</p>
+        {:else}
+            <p class="font-sign text-2xl leading-none tracking-wide uppercase">{when}</p>
+            {#if status}
+                <p
+                    class="shrink-0 font-sign text-xl leading-none tracking-wide uppercase {late
+                        ? 'rounded-md bg-white px-2 py-1 text-red'
+                        : ''}"
+                >
+                    {status}
+                </p>
+            {/if}
+        {/if}
     </header>
 
     <div class="flex flex-col gap-4 p-4">
-        {#if ticket.stage === "awaitingPayment"}
-            <p class="font-semibold text-muted">Don't start until the student pays.</p>
-        {/if}
-
         <Lines lines={ticket.lines} notes={ticket.notes} />
 
-        {#if ticket.stage === "ready" && ticket.otp}
-            <div class="flex items-center justify-between gap-3 rounded-lg border-2 border-ink bg-white px-4 py-2 text-navy">
-                <span class="font-semibold">Code</span>
-                <span class="font-sign text-5xl leading-none tracking-[0.18em] tabular-nums">{ticket.otp}</span>
-            </div>
-        {/if}
-
-        <p class="text-[15px] font-semibold text-muted">
-            {itemCount(ticket)} {itemCount(ticket) === 1 ? "item" : "items"}, {rupees(ticket.total)}
-        </p>
-
-        {#if ticket.stage === "toMake" && (!scheduled || due)}
+        {#if ticket.stage === "toMake" && (due || !scheduled)}
             <ReadyButton {busy} onconfirm={ready} />
+        {:else if ticket.stage === "toMake"}
+            <Button variant="secondary" full icon={Play} onclick={() => kitchen.startEarly(ticket)}>Start now</Button>
         {:else if ticket.stage === "needsAnswer"}
             <div class="grid grid-cols-2 gap-3">
                 <Button variant="secondary" size="lg" icon={X} onclick={() => (declining = true)}>Turn down</Button>

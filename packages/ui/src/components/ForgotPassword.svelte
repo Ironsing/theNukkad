@@ -5,7 +5,7 @@
     import TextField from "./TextField.svelte";
     import { friendly } from "../lib/errors";
 
-    let { app }: { app: string } = $props();
+    let { app, plain = false }: { app: string; plain?: boolean } = $props();
 
     let email = $state("");
     let sentTo = $state("");
@@ -44,14 +44,14 @@
 </script>
 
 {#if !sentTo}
-    <AuthShell {app} title="Forgot password?" subtitle="We'll email you a way back in." back="#/login">
+    <AuthShell {app} {plain} title="Forgot password?" subtitle="We'll email you a way back in." back="#/login">
         <form class="flex flex-col gap-4" onsubmit={send}>
             <TextField label="Email" type="email" autocomplete="email" inputmode="email" required bind:value={email} {error} />
             <Button type="submit" size="lg" full loading={busy}>Send reset email</Button>
         </form>
     </AuthShell>
 {:else}
-    <AuthShell {app} title="Check your email" back="#/login">
+    <AuthShell {app} {plain} title="Check your email" back="#/login">
         <p class="mb-4 text-[15px] leading-relaxed text-muted">
             If {sentTo} has an account, a reset email is on its way.
             {usesEmailLinks() ? "Tap the link inside to choose a new password." : "Type the code from it below."}

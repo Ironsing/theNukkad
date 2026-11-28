@@ -7,7 +7,7 @@
     import { friendly } from "../lib/errors";
     import { toasts } from "../lib/live.svelte";
 
-    let { app, home }: { app: string; home: string } = $props();
+    let { app, home, plain = false }: { app: string; home: string; plain?: boolean } = $props();
 
     const changing = $derived(router.location === "/password");
 
@@ -47,7 +47,7 @@
     }
 </script>
 
-<AuthShell {app} title={changing ? "Change password" : "Choose a new password"} back={changing ? `#${home}` : undefined}>
+<AuthShell {app} {plain} title={changing ? "Change password" : "Choose a new password"} back={changing ? `#${home}` : undefined}>
     <form class="flex flex-col gap-4" onsubmit={submit}>
         <TextField label="New password" type="password" autocomplete="new-password" required bind:value={password} />
         <TextField label="Type it again" type="password" autocomplete="new-password" required bind:value={again} {error} />

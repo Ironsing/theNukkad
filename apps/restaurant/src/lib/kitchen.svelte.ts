@@ -35,6 +35,7 @@ export type Ticket = {
 };
 
 const handed = new MarkedSet('nukkad:handed-over');
+const early = new MarkedSet('nukkad:started-early');
 
 function orderTicket(order: Order): Ticket {
     return {
@@ -312,6 +313,11 @@ class Kitchen {
         this.#marks++;
     }
 
+    startEarly(t: Ticket) {
+        this.#dueSeen.add(t.id);
+        early.mark(t.id);
+    }
+
     undoHandOver(t: { kind: 'order' | 'preorder'; id: string }) {
         handed.unmark(`${t.kind}:${t.id}`);
         this.#marks++;
@@ -324,7 +330,11 @@ class Kitchen {
     isDue(t: Ticket): boolean {
         const start = this.startBy(t);
 
-        return t.kind === 'preorder' && t.stage === 'toMake' && start !== null && start.getTime() <= clock.now.getTime();
+        if (t.kind !== 'preorder' || t.stage !== 'toMake') {
+            return false;
+        }
+
+        return early.has(t.id) || (start !== null && start.getTime() <= clock.now.getTime());
     }
 
     startBy(t: Ticket): Date | null {

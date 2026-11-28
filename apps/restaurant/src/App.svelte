@@ -14,13 +14,13 @@
 
     const guard = (component: any, path: string, props?: Record<string, unknown>) =>
         wrap({ component, props, conditions: [requireSignedIn(path)] });
-    const passwordProps = { app: "Kitchen", home: "/account" };
+    const passwordProps = { app: "Kitchen", home: "/account", plain: true };
 
     const routes = {
         "/": wrap({ component: Login, conditions: [redirectSignedInTo("/orders")] }),
         "/home": wrap({ component: Login, conditions: [redirectSignedInTo("/orders")] }),
         "/login": Login,
-        "/forgot": wrap({ component: ForgotPassword, props: { app: "Kitchen" } }),
+        "/forgot": wrap({ component: ForgotPassword, props: { app: "Kitchen", plain: true } }),
         "/reset-password": guard(NewPassword, "/reset-password", passwordProps),
         "/password": guard(NewPassword, "/password", passwordProps),
         "/setup": guard(Setup, "/setup"),

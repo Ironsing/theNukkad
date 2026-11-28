@@ -1,6 +1,9 @@
 <script lang="ts">
     import { uid } from "./uid";
 
+    // Calm keeps the paper and grain but drops the brush bands, for screens full of text.
+    let { calm = false }: { calm?: boolean } = $props();
+
     const brush = uid("brush");
     const grain = uid("grain");
 
@@ -32,6 +35,7 @@
 
     <rect width="400" height="800" fill="var(--kraft)" />
 
+    {#if !calm}
     <g filter="url(#{brush})" fill="var(--kraft-deep)">
         <rect x="-10" y="-40" width="74" height="880" opacity="0.5" />
         <rect x="212" y="-40" width="46" height="880" opacity="0.38" />
@@ -42,6 +46,7 @@
     <g fill="var(--kraft-mid)" filter="url(#{brush})" opacity="0.7">
         <rect x="120" y="-40" width="38" height="880" />
     </g>
+    {/if}
 
     <g fill="var(--ink)" opacity="0.55">
         {#each specks as [x, y, r] (`${x}-${y}`)}

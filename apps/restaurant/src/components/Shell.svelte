@@ -40,12 +40,12 @@
         {#if restaurant}
             <Photo
                 src={logoUrl(restaurant.id)}
-                alt=""
-                class="size-11 shrink-0 rounded-lg border-2 border-ink bg-surface"
+                alt={restaurant.name}
+                class="size-11 shrink-0 rounded-lg border-2 border-ink bg-surface text-sm"
             />
         {/if}
         <div class="min-w-0 flex-1">
-            <h1 class="truncate text-3xl leading-none text-ink">{restaurant?.name ?? "Kitchen"}</h1>
+            <h1 class="truncate text-2xl leading-none text-ink sm:text-3xl">{restaurant?.name ?? "Kitchen"}</h1>
             {#if restaurant}
                 <p class="truncate text-[15px] font-semibold text-muted">
                     {paused ? "Paused" : openLabel(openState(restaurant))}
@@ -84,8 +84,7 @@
 {#if paused}
     <div class="border-b-2 border-ink bg-red text-white">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
-            <p class="text-lg font-bold">Paused. Students can't place orders.</p>
-            <Button size="sm" variant="ink" onclick={() => kitchen.setPaused(false)}>Open again</Button>
+            <p class="text-lg font-bold">Paused. Students can't place orders until you switch Taking orders back on.</p>
         </div>
     </div>
 {/if}

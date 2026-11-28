@@ -3,7 +3,7 @@
     import { replace } from "svelte-spa-router";
     import { Clock, KeyRound, LogOut, Mail, Minus, Plus, Store, Volume2 } from "@lucide/svelte";
     import { signOut, supabase } from "@thenukkad/core";
-    import { ConfirmSheet, SettingRow, ThemePicker, Toggle, friendly, toasts } from "@thenukkad/ui";
+    import { ConfirmSheet, SettingRow, Toggle, friendly, toasts } from "@thenukkad/ui";
     import Shell from "../components/Shell.svelte";
     import { kitchen } from "../lib/kitchen.svelte";
 
@@ -38,7 +38,7 @@
     <div class="mx-auto max-w-2xl">
         <div class="sign divide-y-2 divide-ink/20 overflow-hidden">
             <SettingRow icon={Store} label="Restaurant details" detail={kitchen.restaurant?.name} href="#/profile" />
-            <SettingRow icon={Clock} label="Prep time" detail="Scheduled orders show a start-by time">
+            <SettingRow icon={Clock} label="Prep time" detail="How long an order takes you">
                 {#snippet trailing()}
                     <span class="flex items-center gap-1.5">
                         <button
@@ -66,15 +66,11 @@
                     <Toggle label="Sound for new orders" hideLabel bind:checked={kitchen.sound.value} />
                 {/snippet}
             </SettingRow>
-            <div class="px-4 py-3">
-                <p class="label mb-2 text-ink">Theme</p>
-                <ThemePicker />
-            </div>
             <SettingRow icon={Mail} label="Email" detail={email} />
             <SettingRow icon={KeyRound} label="Change password" href="#/password" />
             <SettingRow icon={LogOut} label="Log out" danger onclick={() => (leaving = true)} />
         </div>
-        <p class="hand mt-4 text-center text-lg text-muted">Prep time and sound are saved on this device only.</p>
+        <p class="mt-4 text-center font-medium text-muted">Prep time and sound only change this phone or tablet.</p>
     </div>
 </Shell>
 
