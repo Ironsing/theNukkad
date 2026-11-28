@@ -1,6 +1,8 @@
 <script lang="ts">
-    import { Awning, BrushMark, Button, Stamp, Tapri } from "@thenukkad/ui";
+    import { Awning, BrushMark, Button, ChaiPour, Stamp, TapriBackdrop } from "@thenukkad/ui";
 </script>
+
+<TapriBackdrop />
 
 <div class="relative mx-auto flex min-h-dvh w-full max-w-md flex-col overflow-hidden pb-8">
     <Awning />
@@ -17,9 +19,7 @@
 
     <div class="relative mt-2 px-4">
         <div class="halftone-red absolute bottom-0 left-2 h-24 w-32 opacity-50" aria-hidden="true"></div>
-        <div class="wobble relative mx-auto aspect-[1199/896] w-full max-w-[24rem] rotate-1 overflow-hidden border-[3px] border-ink shadow-print">
-            <Tapri class="size-full" />
-        </div>
+        <ChaiPour class="relative mx-auto w-full max-w-[22rem] drop-shadow-[5px_5px_0_var(--shade)]" />
     </div>
 
     <div class="relative mt-4 px-6 text-center">

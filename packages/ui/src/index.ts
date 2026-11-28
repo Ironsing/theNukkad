@@ -7,6 +7,7 @@ export { default as CuttingChai } from './art/CuttingChai.svelte';
 export { default as Seal } from './art/Seal.svelte';
 export { default as Stamp } from './art/Stamp.svelte';
 export { default as Tapri } from './art/Tapri.svelte';
+export { default as TapriBackdrop } from './art/TapriBackdrop.svelte';
 export { default as EmptyPlate } from './art/EmptyPlate.svelte';
 export { default as Shutter } from './art/Shutter.svelte';
 

@@ -33,6 +33,6 @@
     </form>
 
     {#snippet footer()}
-        <p class="font-medium text-muted">Kitchen accounts are set up by the theNukkad team.</p>
+        <p class="font-semibold text-ink">Kitchen accounts are set up by the theNukkad team.</p>
     {/snippet}
 </AuthShell>
