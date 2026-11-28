@@ -1,6 +1,6 @@
 <script lang="ts">
     import { untrack } from "svelte";
-    import { ArrowLeft, Leaf, MapPin, Phone, UtensilsCrossed } from "@lucide/svelte";
+    import { ArrowLeft, Leaf, MapPin, Phone } from "@lucide/svelte";
     import { MenuReader, foldMenuItems, menuSections, restaurants, type MenuItem, type Restaurant } from "@thenukkad/core";
     import {
         Awning,
@@ -121,7 +121,7 @@
     </div>
 
     {#if missing}
-        <EmptyState icon={UtensilsCrossed} title="No such restaurant" aside="wrong turn?">
+        <EmptyState art="shutter" title="No such restaurant" aside="wrong turn?">
             This place isn't on theNukkad.
             {#snippet action()}<Button href="#/restaurants">All restaurants</Button>{/snippet}
         </EmptyState>
@@ -182,7 +182,7 @@
                     {#snippet action()}<Button onclick={() => attempt++}>Try again</Button>{/snippet}
                 </EmptyState>
             {:else if sections.length === 0}
-                <EmptyState icon={prefs.vegOnly ? Leaf : UtensilsCrossed} title={prefs.vegOnly ? "No veg dishes" : "Menu is empty"} aside="hmm...">
+                <EmptyState art="plate" title={prefs.vegOnly ? "No veg dishes" : "Menu is empty"} aside="hmm...">
                     {#if prefs.vegOnly}Turn off Veg only to see everything.{:else}This restaurant hasn't added dishes yet.{/if}
                     {#snippet action()}
                         {#if prefs.vegOnly}<Button variant="secondary" onclick={() => (prefs.vegOnly = false)}>Show everything</Button>{/if}

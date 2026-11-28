@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Plus, Soup } from "@lucide/svelte";
+    import { Plus } from "@lucide/svelte";
     import { rupees } from "@thenukkad/core";
     import { BrushMark, Button, EmptyState, SectionHead, Skeleton, Stamp, Tag, clock, openState, wall } from "@thenukkad/ui";
     import { activity } from "../lib/activity.svelte";
@@ -74,7 +74,7 @@
             <Skeleton class="mt-3 h-28 w-full" />
         {:else if activity.favourites.length === 0}
             <div class="sign mt-3 p-1">
-                <EmptyState icon={Soup} title="No favourites yet" aside="order a few times!">
+                <EmptyState art="plate" title="No favourites yet" aside="order a few times!">
                     Your most-ordered dishes land here for one-tap reordering.
                 </EmptyState>
             </div>

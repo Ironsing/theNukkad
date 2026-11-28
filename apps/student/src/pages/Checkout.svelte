@@ -130,7 +130,7 @@
 
 <Page>
     {#if !group}
-        <EmptyState icon={Wallet} title="Nothing to check out" aside="cart's empty">
+        <EmptyState art="plate" title="Nothing to check out" aside="cart's empty">
             Add a few dishes first.
             {#snippet action()}<Button href="#/restaurants">Find food</Button>{/snippet}
         </EmptyState>

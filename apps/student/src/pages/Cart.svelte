@@ -1,6 +1,5 @@
 <script lang="ts">
     import { untrack } from "svelte";
-    import { ShoppingBag } from "@lucide/svelte";
     import { MenuReader, type MenuItem } from "@thenukkad/core";
     import { Button, EmptyState, TopBar } from "@thenukkad/ui";
     import Page from "../components/Page.svelte";
@@ -40,7 +39,7 @@
 
 <Page>
     {#if cart.groups.length === 0}
-        <EmptyState icon={ShoppingBag} title="Cart is empty" aside="bhookh lagi?">
+        <EmptyState art="plate" title="Cart is empty" aside="bhookh lagi?">
             Pick a restaurant and add a few dishes.
             {#snippet action()}<Button href="#/restaurants">Find food</Button>{/snippet}
         </EmptyState>

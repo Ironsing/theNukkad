@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { ReceiptText } from "@lucide/svelte";
     import { Button, EmptyState, Persisted, Segmented, Skeleton, TopBar } from "@thenukkad/ui";
     import { activity } from "../lib/activity.svelte";
     import CartButton from "../components/CartButton.svelte";
@@ -39,7 +38,6 @@
             <Button variant="secondary" onclick={() => activity.refresh()}>Try again</Button>
         {:else if list.length === 0}
             <EmptyState
-                icon={ReceiptText}
                 title={view === "active" ? "Nothing cooking" : "No past orders"}
                 aside={view === "active" ? "go on, order something!" : "your history shows up here"}
             >

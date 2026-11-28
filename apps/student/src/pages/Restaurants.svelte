@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { Store } from "@lucide/svelte";
     import { Button, EmptyState, SectionHead, Skeleton, TextField, TopBar, clock, openState } from "@thenukkad/ui";
     import { places } from "../lib/places.svelte";
     import CartButton from "../components/CartButton.svelte";
@@ -33,7 +32,7 @@
         <p role="alert" class="sign mt-5 p-4 font-semibold text-red">{places.error}</p>
         <Button class="mt-3" variant="secondary" onclick={() => places.refresh()}>Try again</Button>
     {:else if matches.length === 0}
-        <EmptyState icon={Store} title={query ? "No stall by that name" : "No stalls yet"} aside={query ? "check the spelling?" : "check back soon"} />
+        <EmptyState art="shutter" title={query ? "No stall by that name" : "No stalls yet"} aside={query ? "check the spelling?" : "check back soon"} />
     {:else}
         {#if open.length > 0}
             <SectionHead title="Open now" count={open.length} deva="खुला" />
