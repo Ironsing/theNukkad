@@ -19,12 +19,12 @@
     const band = $derived.by(() => {
         switch (ticket.stage) {
             case "toMake":
-                if (!scheduled) return "bg-navy text-cream";
+                if (!scheduled) return "bg-navy text-cream dark:bg-cream dark:text-navy";
                 return due ? "bg-red text-white" : "bg-kraft-mid text-navy";
             case "ready":
                 return "bg-pink text-navy";
             case "needsAnswer":
-                return "bg-navy text-cream";
+                return "bg-navy text-cream dark:bg-cream dark:text-navy";
             default:
                 return "bg-surface-2 text-ink";
         }
