@@ -1,0 +1,345 @@
+@source "./";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Palette lifted from the chai-pour sketch: kraft tan, dry-brush brown,
+   navy ink, and the towel's red and pink pushed louder, with pure white. */
+:root {
+  --kraft: #e8b987;
+  --kraft-mid: #d3a06c;
+  --kraft-deep: #9d8263;
+  --cream: #fcefd9;
+  --cream-2: #f6dfbd;
+  --ink: #212c59;
+  --ink-soft: #3b4884;
+  --muted: #6e5843;
+  --red: #f0303e;
+  --pink: #ff6f97;
+  --pink-soft: #ffc6d4;
+  --white: #fffdf8;
+  --scrim: rgb(33 44 89 / 0.55);
+
+  --veg: #1f8a3a;
+  --nonveg: #c62828;
+  --egg: #d98a00;
+
+  /* Fixed plates: navy is always navy, so bg-navy/text-cream never flip. */
+  --navy: #212c59;
+  --shade: var(--navy);
+
+  /* Panels. Cream by day; at night they turn to enamel. */
+  --surface: var(--cream);
+  --surface-2: var(--cream-2);
+  --slip: var(--white);
+
+  color-scheme: light;
+}
+
+/* Night: the kraft page only a shade dimmer, so navy lettering still sits on it;
+   the panels turn to enamel (navy plate, cream lettering, cream pinstripe). */
+.dark {
+  --kraft: #bd8f60;
+  --kraft-mid: #a97d50;
+  --kraft-deep: #7c654b;
+  --scrim: rgb(20 16 12 / 0.6);
+  --shade: #18204a;
+
+  --surface: #233069;
+  --surface-2: #314089;
+  --slip: #233069;
+}
+
+.dark :is(.sign, .bg-surface, .bg-surface-2, .bg-slip) {
+  --ink: #fcefd9;
+  --ink-soft: #f2c894;
+  --muted: #d4bc9f;
+}
+
+/* Highlights stay light at night (they are what pops), so their ink is navy again. */
+.dark :is(.bg-white, .bg-cream, .bg-cream-2, .gingham, .bg-pink, .bg-pink-soft, .bg-accent, .bg-red, .bg-kraft, .bg-kraft-mid, [class*="bg-kraft-mid/"], [class*="bg-kraft/"], [class*="bg-white/"], [class*="bg-cream/"]) {
+  --ink: var(--navy);
+  --ink-soft: #3b4884;
+  --muted: #5b4a3a;
+}
+
+/* Inherited text colour was resolved higher up, so panels and highlights
+   re-declare it. In the base layer so a text-* utility on the element still wins. */
+@layer base {
+  .dark :is(.sign, .bg-surface, .bg-surface-2, .bg-slip) {
+    color: var(--ink);
+  }
+
+  .dark :is(.bg-white, .bg-cream, .bg-cream-2, .gingham, .bg-pink, .bg-pink-soft, .bg-kraft, .bg-kraft-mid, [class*="bg-kraft-mid/"], [class*="bg-kraft/"], [class*="bg-white/"], [class*="bg-cream/"]) {
+    color: var(--navy);
+  }
+}
+
+.dark .stripes {
+  background-image: repeating-linear-gradient(135deg, var(--red) 0 10px, var(--navy) 10px 20px);
+}
+
+@theme inline {
+  --font-sign: 'Anton', 'Impact', sans-serif;
+  --font-hand: 'Kalam', cursive;
+  --font-deva: 'Yatra One', 'Kalam', serif;
+  --font-body: 'Bricolage Grotesque', system-ui, sans-serif;
+
+  --color-kraft: var(--kraft);
+  --color-kraft-mid: var(--kraft-mid);
+  --color-kraft-deep: var(--kraft-deep);
+  --color-cream: var(--cream);
+  --color-cream-2: var(--cream-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-slip: var(--slip);
+  --color-navy: var(--navy);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-red: var(--red);
+  --color-pink: var(--pink);
+  --color-pink-soft: var(--pink-soft);
+  --color-white: var(--white);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-veg: var(--veg);
+  --color-nonveg: var(--nonveg);
+  --color-egg: var(--egg);
+
+  --shadow-ink: 4px 4px 0 var(--shade);
+  --shadow-ink-sm: 2px 2px 0 var(--shade);
+  --shadow-ink-lg: 7px 7px 0 var(--shade);
+  /* Misregistered screen-print: a red plate slipped under the navy one. */
+  --shadow-print: 3px 3px 0 var(--red), 7px 7px 0 var(--shade);
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--kraft);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-sign {
+    font-family: var(--font-sign);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    line-height: 0.95;
+  }
+
+  :focus-visible {
+    outline: 3px dashed var(--red);
+    outline-offset: 3px;
+  }
+
+  button {
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: var(--pink);
+    color: var(--white);
+  }
+}
+
+@layer components {
+  /* A painted signboard: cream panel, wobbly hand-cut corners, navy outline. */
+  .sign {
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: 14px 20px 12px 18px / 18px 12px 20px 14px;
+    box-shadow: var(--shadow-ink);
+  }
+
+  .sign-print {
+    box-shadow: var(--shadow-print);
+  }
+
+  .wobble {
+    border-radius: 14px 20px 12px 18px / 18px 12px 20px 14px;
+  }
+
+  .wobble-pill {
+    border-radius: 999px 900px 999px 950px / 950px 999px 900px 999px;
+  }
+
+  .press {
+    transition:
+      transform 120ms var(--ease-snap),
+      box-shadow 120ms var(--ease-snap);
+  }
+
+  .press:active:not(:disabled) {
+    transform: translate(3px, 3px) scale(0.985);
+    box-shadow: 1px 1px 0 var(--shade);
+  }
+
+  .label {
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.15;
+  }
+
+  .hand {
+    font-family: var(--font-hand);
+    font-weight: 700;
+  }
+
+  .deva {
+    font-family: var(--font-deva);
+  }
+
+  /* Halftone dots, as in the coffee-house collage. */
+  .halftone {
+    background-image: radial-gradient(var(--ink) 1.6px, transparent 1.8px);
+    background-size: 9px 9px;
+  }
+
+  .halftone-red {
+    background-image: radial-gradient(var(--red) 1.8px, transparent 2px);
+    background-size: 10px 10px;
+  }
+
+  /* The towel's gingham. */
+  .gingham {
+    background-color: var(--pink);
+    background-image:
+      repeating-linear-gradient(0deg, rgb(240 48 62 / 0.75) 0 2px, transparent 2px 9px),
+      repeating-linear-gradient(90deg, rgb(240 48 62 / 0.75) 0 2px, transparent 2px 9px);
+  }
+
+  .stripes {
+    background-image: repeating-linear-gradient(135deg, var(--red) 0 10px, var(--white) 10px 20px);
+  }
+
+  /* Railway-ticket perforation along the top and bottom edges. */
+  .perforated {
+    -webkit-mask:
+      radial-gradient(circle at 8px 0, transparent 5px, #000 5.5px) top / 16px 51% repeat-x,
+      radial-gradient(circle at 8px 100%, transparent 5px, #000 5.5px) bottom / 16px 51% repeat-x;
+    mask:
+      radial-gradient(circle at 8px 0, transparent 5px, #000 5.5px) top / 16px 51% repeat-x,
+      radial-gradient(circle at 8px 100%, transparent 5px, #000 5.5px) bottom / 16px 51% repeat-x;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes slam {
+  0% { opacity: 0; transform: scale(1.6) rotate(-14deg); }
+  60% { opacity: 1; transform: scale(0.92) rotate(-6deg); }
+  100% { transform: scale(1) rotate(-8deg); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.8); }
+  65% { opacity: 1; transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes squash {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.28, 0.78); }
+  55% { transform: scale(0.9, 1.12); }
+  80% { transform: scale(1.04, 0.97); }
+  100% { transform: scale(1); }
+}
+
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(6px) scaleY(0.9); }
+  40% { opacity: 0.95; }
+  100% { opacity: 0; transform: translateY(-14px) scaleY(1.08); }
+}
+
+@keyframes jiggle {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-6px) rotate(-1deg); }
+  40% { transform: translateX(5px) rotate(1deg); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@utility animate-slam {
+  animation: slam 380ms var(--ease-snap) both;
+}
+
+@utility animate-rise {
+  animation: rise 260ms var(--ease-snap) both;
+}
+
+@utility animate-pop {
+  animation: pop 300ms var(--ease-snap) both;
+}
+
+@utility animate-squash {
+  animation: squash 420ms var(--ease-snap);
+}
+
+@utility animate-steam {
+  animation: steam 2.6s ease-in-out infinite;
+}
+
+@utility animate-jiggle {
+  animation: jiggle 320ms var(--ease-snap);
+}
+
+@utility animate-sway {
+  animation: sway 3.2s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

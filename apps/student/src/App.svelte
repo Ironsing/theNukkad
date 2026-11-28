@@ -1,55 +1,61 @@
 <script lang="ts">
     import Router from "svelte-spa-router";
     import { wrap } from "svelte-spa-router/wrap";
+    import { redirectSignedInTo, requireSignedIn, supabase } from "@thenukkad/core";
+    import { Backdrop, ForgotPassword, NewPassword, Toaster } from "@thenukkad/ui";
+    import { activity } from "./lib/activity.svelte";
+    import { places } from "./lib/places.svelte";
+    import Welcome from "./pages/Welcome.svelte";
     import Login from "./pages/Login.svelte";
     import Signup from "./pages/Signup.svelte";
     import Home from "./pages/Home.svelte";
-    import Menu from "./pages/Menu.svelte";
     import Orders from "./pages/Orders.svelte";
-    import Preorder from "./pages/Preorder.svelte";
-    import Preorders from "./pages/Preorders.svelte";
-    import ResetPassword from "./pages/ResetPassword.svelte";
-    import { redirectSignedInTo, requireSignedIn } from "@thenukkad/core";
+    import Account from "./pages/Account.svelte";
+    import Restaurants from "./pages/Restaurants.svelte";
+    import Restaurant from "./pages/Restaurant.svelte";
+    import Cart from "./pages/Cart.svelte";
+    import Checkout from "./pages/Checkout.svelte";
+    import Ticket from "./pages/Ticket.svelte";
+    import Pay from "./pages/Pay.svelte";
+
+    const guard = (component: any, path: string, props?: Record<string, unknown>) =>
+        wrap({ component, props, conditions: [requireSignedIn(path)] });
+    const passwordProps = { app: "Student", home: "/account" };
 
     const routes = {
-        "/": wrap({
-            // The router requires a component here, and the condition below never
-            // lets it render: this route only picks a destination.
-            component: Login,
-            conditions: [redirectSignedInTo("/home")],
-        }),
+        "/": wrap({ component: Welcome, conditions: [redirectSignedInTo("/home")] }),
+        "/welcome": Welcome,
         "/login": Login,
         "/signup": Signup,
-        "/reset-password": wrap({
-            component: ResetPassword,
-            conditions: [requireSignedIn("/reset-password")],
-        }),
-        "/home": wrap({
-            component: Home,
-            conditions: [requireSignedIn("/home")],
-        }),
-        // One outlet's menu. The page reads the outlet's id from the route.
-        "/menu/:id": wrap({
-            component: Menu,
-            conditions: [requireSignedIn("/menu/:id")],
-        }),
-        // The student's own orders, and the code for one of them.
-        "/orders": wrap({
-            component: Orders,
-            conditions: [requireSignedIn("/orders")],
-        }),
-        // Asking an outlet for something for later. The page reads the outlet's
-        // id from the route, as the menu does, and asks the same menu for it.
-        "/preorder/:id": wrap({
-            component: Preorder,
-            conditions: [requireSignedIn("/preorder/:id")],
-        }),
-        // What was asked for, and the code for the ones that are ready.
-        "/preorders": wrap({
-            component: Preorders,
-            conditions: [requireSignedIn("/preorders")],
-        }),
+        "/forgot": wrap({ component: ForgotPassword, props: { app: "Student" } }),
+        "/reset-password": guard(NewPassword, "/reset-password", passwordProps),
+        "/password": guard(NewPassword, "/password", passwordProps),
+        "/home": guard(Home, "/home"),
+        "/orders": guard(Orders, "/orders"),
+        "/account": guard(Account, "/account"),
+        "/restaurants": guard(Restaurants, "/restaurants"),
+        "/restaurant/:id": guard(Restaurant, "/restaurant/:id"),
+        "/cart": guard(Cart, "/cart"),
+        "/checkout/:id": guard(Checkout, "/checkout/:id"),
+        "/ticket/:kind/:id": guard(Ticket, "/ticket/:kind/:id"),
+        "/pay/:id": guard(Pay, "/pay/:id"),
+        "*": wrap({ component: Welcome, conditions: [redirectSignedInTo("/home")] }),
     };
+
+    $effect(() => {
+        const { data } = supabase.auth.onAuthStateChange((event, session) => {
+            if (session && event !== "PASSWORD_RECOVERY") {
+                activity.start();
+                places.start();
+            } else if (!session) {
+                activity.stop();
+            }
+        });
+
+        return () => data.subscription.unsubscribe();
+    });
 </script>
 
-<Router {routes} />
+<Router {routes} restoreScrollState={true} />
+<Backdrop />
+<Toaster />
