@@ -2,7 +2,7 @@
     import type { Snippet } from "svelte";
     import { CalendarClock, ClipboardList, Hash, UserRound, UtensilsCrossed } from "@lucide/svelte";
     import { logoUrl } from "@thenukkad/core";
-    import { Button, ConfirmSheet, Photo, TabBar, openLabel, openState } from "@thenukkad/ui";
+    import { Button, ConfirmSheet, Photo, TabBar, clockLabel, openLabel, openState } from "@thenukkad/ui";
     import { kitchen } from "../lib/kitchen.svelte";
     import CheckCode from "./CheckCode.svelte";
 
@@ -22,6 +22,12 @@
         { href: "#/menu", label: "Menu", icon: UtensilsCrossed, match: "menu" },
         { href: "#/account", label: "Account", icon: UserRound, match: "account" },
     ]);
+
+    function hoursNow(r: NonNullable<typeof restaurant>) {
+        const state = openState(r);
+
+        return state.kind === "open" && state.closes !== null ? `Closes ${clockLabel(state.closes)}` : openLabel(state);
+    }
 
     function flip() {
         if (paused) {
@@ -48,7 +54,7 @@
             <h1 class="truncate text-2xl leading-none text-ink sm:text-3xl">{restaurant?.name ?? "Kitchen"}</h1>
             {#if restaurant}
                 <p class="truncate text-[15px] font-semibold text-muted">
-                    {paused ? "Paused" : openLabel(openState(restaurant))}
+                    {paused ? "Paused" : hoursNow(restaurant)}
                 </p>
             {/if}
         </div>

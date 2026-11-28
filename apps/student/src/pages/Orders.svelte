@@ -23,8 +23,8 @@
             bind:value={view}
             onchange={(next) => (remembered.value = next)}
             options={[
-                { value: "active", label: "Active", count: activity.active.length || undefined },
-                { value: "past", label: "Past" },
+                { value: "active", label: "Now", count: activity.active.length || undefined },
+                { value: "past", label: "Done" },
             ]}
         />
     </div>
@@ -38,8 +38,8 @@
             <Button variant="secondary" onclick={() => activity.refresh()}>Try again</Button>
         {:else if list.length === 0}
             <EmptyState
-                title={view === "active" ? "Nothing cooking" : "No past orders"}
-                aside={view === "active" ? "go on, order something!" : "your history shows up here"}
+                title={view === "active" ? "Nothing cooking" : "Nothing here yet"}
+                aside={view === "active" ? "go on, order something!" : "collected and turned-down orders land here"}
             >
                 {#snippet action()}
                     {#if view === "active"}<Button href="#/restaurants">Find food</Button>{/if}

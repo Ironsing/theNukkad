@@ -143,7 +143,7 @@ export function canOrderNow(hours: Hours, at: Date = now()): boolean {
 export function openLabel(state: OpenState): string {
     switch (state.kind) {
         case 'open':
-            return state.closes === null ? 'Open now' : `Closes ${clockLabel(state.closes)}`;
+            return state.closes === null ? 'Open now' : `Open · closes ${clockLabel(state.closes)}`;
         case 'closed':
             return `Opens ${state.tomorrow ? 'tomorrow ' : ''}${clockLabel(state.opens)}`;
         case 'paused':
