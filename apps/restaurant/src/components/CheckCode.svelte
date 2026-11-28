@@ -2,7 +2,7 @@
     import { untrack } from "svelte";
     import { Check, CircleAlert, Delete, SearchX, Undo2 } from "@lucide/svelte";
     import { findTicketByCode, orderTotal, preorderTotal, rupees, type Ticket } from "@thenukkad/core";
-    import { Button, CodeTicket, Sheet, Tag, friendly, timeLabel, toasts, whenLabel } from "@thenukkad/ui";
+    import { Button, Sheet, friendly, timeLabel, toasts, whenLabel } from "@thenukkad/ui";
     import { kitchen } from "../lib/kitchen.svelte";
     import Lines from "./Lines.svelte";
 
@@ -137,9 +137,9 @@
         <div class="flex items-center justify-center gap-2.5" role="status" aria-label="Typed code {digits.split('').join(' ') || 'empty'}">
             {#each [0, 1, 2, 3] as i (i)}
                 <span
-                    class="wobble flex h-20 w-16 items-center justify-center border-[3px] font-sign text-6xl {digits[i]
-                        ? 'border-ink bg-white text-ink'
-                        : 'border-dashed border-ink/50 bg-surface-2 text-ink/30'} {i === digits.length && !found ? 'border-red' : ''}"
+                    class="flex h-20 w-16 items-center justify-center rounded-lg border-2 font-sign text-6xl {digits[i]
+                        ? 'border-ink bg-white text-navy'
+                        : 'border-dashed border-ink/50 bg-surface-2 text-ink/30'} {i === digits.length && !found ? '!border-red border-solid' : ''}"
                 >
                     {digits[i] ?? ""}
                 </span>
@@ -147,37 +147,36 @@
         </div>
 
         {#if looking}
-            <p class="hand text-center text-xl text-muted">Looking it up…</p>
+            <p class="text-center text-lg font-semibold text-muted">Looking it up…</p>
         {:else if problem}
             <p class="flex items-center justify-center gap-2 text-center font-semibold text-red"><CircleAlert size={18} /> {problem}</p>
         {/if}
 
         {#if missing}
-            <div class="sign flex flex-col items-center gap-1 px-4 py-5 text-center">
+            <div class="flex flex-col items-center gap-1 rounded-xl border-2 border-ink bg-surface px-4 py-5 text-center">
                 <SearchX size={36} strokeWidth={2.6} class="text-red" />
-                <p class="font-sign text-3xl tracking-wide text-ink uppercase">No ticket with that code</p>
-                <p class="hand text-lg text-muted">Check the digits with the student.</p>
+                <p class="font-sign text-3xl tracking-wide text-ink uppercase">No order with this code</p>
+                <p class="font-semibold text-muted">Check the digits with the student.</p>
                 <div class="mt-3"><Button variant="secondary" onclick={reset}>Try again</Button></div>
             </div>
         {:else if view}
             <div class="flex flex-col gap-3">
                 {#if handedMs !== null}
-                    <div class="stripes flex items-center justify-center gap-2 border-[3px] border-ink py-1.5">
-                        <span class="flex items-center gap-1.5 bg-white px-3 font-sign text-xl tracking-wider text-red uppercase">
-                            <CircleAlert size={20} strokeWidth={3} /> Already handed over at {timeLabel(new Date(handedMs))}
-                        </span>
-                    </div>
+                    <p class="flex items-center justify-center gap-2 rounded-lg bg-red px-3 py-2 text-center text-lg font-bold text-white">
+                        <CircleAlert size={20} strokeWidth={2.8} /> Already handed over at {timeLabel(new Date(handedMs))}
+                    </p>
                 {/if}
 
-                <CodeTicket size="sm" code={view.otp} from={kitchen.restaurant?.name ?? "Kitchen"} />
-
-                <div class="sign bg-slip px-4 py-3">
-                    <div class="mb-2 flex items-center justify-between gap-2">
-                        <Tag tone={view.kind === "order" ? "ink" : "accent"}>{view.kind === "order" ? "Order" : "Scheduled"}</Tag>
-                        {#if view.due}<span class="label text-ink">{whenLabel(view.due)}</span>{/if}
+                <div class="overflow-hidden rounded-xl border-2 border-ink bg-surface">
+                    <div class="flex items-center justify-between gap-3 border-b-2 border-ink bg-pink px-4 py-2.5 text-navy">
+                        <span class="font-sign text-2xl leading-none tracking-wide uppercase">
+                            {view.due ? `For ${whenLabel(view.due)}` : "Order"}
+                        </span>
                     </div>
-                    <Lines lines={view.lines} notes={view.notes} size="small" />
-                    <p class="mt-3 text-right font-sign text-3xl text-ink">{rupees(view.total)}</p>
+                    <div class="flex flex-col gap-3 p-4">
+                        <Lines lines={view.lines} notes={view.notes} />
+                        <p class="text-[15px] font-semibold text-muted">{rupees(view.total)}</p>
+                    </div>
                 </div>
 
                 {#if handedMs !== null}
@@ -196,7 +195,7 @@
                 {:else}
                     <Button size="lg" full icon={Check} onclick={done}>Handed over</Button>
                 {/if}
-                <Button variant="ghost" onclick={reset}>Check another code</Button>
+                <Button variant="secondary" full onclick={reset}>Check another code</Button>
             </div>
         {:else}
             <div class="mx-auto grid w-full max-w-sm grid-cols-3 gap-3">
@@ -206,10 +205,10 @@
                 <button type="button" class="key !bg-kraft-mid" aria-label="Clear" onclick={reset}>C</button>
                 <button type="button" class="key" disabled={digits === ""} onclick={() => press("0")}>0</button>
                 <button type="button" class="key !bg-kraft-mid" aria-label="Backspace" onclick={back}>
-                    <Delete size={34} strokeWidth={2.8} />
+                    <Delete size={34} strokeWidth={2.6} />
                 </button>
             </div>
-            <p class="hand text-center text-lg text-muted">Type the 4 digits, or use the keyboard.</p>
+            <p class="text-center font-semibold text-muted">Type the 4 digits the student shows you.</p>
         {/if}
     </div>
 </Sheet>
@@ -220,10 +219,10 @@
         height: 4.5rem;
         align-items: center;
         justify-content: center;
-        border: 3px solid var(--ink);
-        border-radius: 14px 18px 12px 16px / 16px 12px 18px 14px;
+        border: 2px solid var(--ink);
+        border-radius: 12px;
         background: var(--slip);
-        box-shadow: 4px 4px 0 var(--shade);
+        box-shadow: 3px 3px 0 var(--shade);
         color: var(--ink);
         font-family: var(--font-sign);
         font-size: 2.6rem;

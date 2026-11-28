@@ -1,7 +1,7 @@
 <script lang="ts">
     import { Check, X } from "@lucide/svelte";
     import { rupees } from "@thenukkad/core";
-    import { Button, ConfirmSheet, agoLabel, clock, dayLabel, timeLabel, whenLabel } from "@thenukkad/ui";
+    import { Button, ConfirmSheet, agoLabel, clock, dayLabel, timeLabel } from "@thenukkad/ui";
     import { itemCount, kitchen, type Ticket } from "../lib/kitchen.svelte";
     import Lines from "./Lines.svelte";
     import ReadyButton from "./ReadyButton.svelte";
@@ -35,7 +35,7 @@
             return `Placed ${timeLabel(ticket.createdAt)}`;
         }
 
-        return `For ${dayLabel(ticket.deadline, now) === "Today" ? timeLabel(ticket.deadline) : whenLabel(ticket.deadline, now)}`;
+        return `For ${timeLabel(ticket.deadline)}`;
     });
 
     const status = $derived.by(() => {
@@ -47,7 +47,7 @@
             case "ready":
                 return `Ready ${agoLabel(ticket.readyAt ?? ticket.createdAt, now)}`;
             case "needsAnswer":
-                return "Needs an answer";
+                return ticket.deadline ? dayLabel(ticket.deadline, now) : "";
             case "awaitingPayment":
                 return "Not paid yet";
             default:
@@ -96,7 +96,7 @@
             {itemCount(ticket)} {itemCount(ticket) === 1 ? "item" : "items"}, {rupees(ticket.total)}
         </p>
 
-        {#if ticket.stage === "toMake"}
+        {#if ticket.stage === "toMake" && (!scheduled || due)}
             <ReadyButton {busy} onconfirm={ready} />
         {:else if ticket.stage === "needsAnswer"}
             <div class="grid grid-cols-2 gap-3">

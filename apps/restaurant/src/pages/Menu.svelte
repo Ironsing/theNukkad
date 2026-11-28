@@ -1,8 +1,8 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import { Ban, Check, Plus, Search, UtensilsCrossed } from "@lucide/svelte";
-    import { dietFlagLabels, menuEditor, menuSections, rupees, type MenuItem } from "@thenukkad/core";
-    import { Button, DietMark, EmptyState, Photo, SectionHead, Skeleton, Tag, friendly, toasts } from "@thenukkad/ui";
+    import { Plus, Search, UtensilsCrossed } from "@lucide/svelte";
+    import { menuEditor, menuSections, rupees, type MenuItem } from "@thenukkad/core";
+    import { Button, DietMark, EmptyState, Photo, Skeleton, friendly, toasts } from "@thenukkad/ui";
     import DishEditor from "../components/DishEditor.svelte";
     import Shell from "../components/Shell.svelte";
 
@@ -72,7 +72,7 @@
                 type="search"
                 placeholder="Search dishes"
                 bind:value={query}
-                class="wobble block min-h-12 w-full border-[3px] border-ink bg-surface py-2 pr-3 pl-11 font-medium text-ink shadow-ink-sm placeholder:text-muted/70 focus:outline-none focus:border-red"
+                class="block min-h-12 w-full rounded-lg border-2 border-ink bg-surface py-2 pr-3 pl-11 font-medium text-ink placeholder:text-muted/70 focus:border-red focus:outline-none"
             />
         </label>
         <Button icon={Plus} onclick={() => openEditor(null)}>Add dish</Button>
@@ -97,12 +97,10 @@
     {:else}
         {#each sections as section (section.category)}
             <section class="mb-7">
-                <div class="mb-3"><SectionHead title={section.category} count={section.items.length} /></div>
+                <h2 class="mb-3 text-3xl text-ink">{section.category}</h2>
                 <ul class="grid gap-3 md:grid-cols-2">
                     {#each section.items as item (item.id)}
-                        <li
-                            class="sign flex items-center gap-3 p-2.5 {item.available ? '' : '!bg-kraft-mid/60'}"
-                        >
+                        <li class="flex items-center gap-3 rounded-xl border-2 border-ink bg-surface p-2.5 shadow-[3px_3px_0_var(--shade)]">
                             <button
                                 type="button"
                                 class="flex min-w-0 flex-1 items-center gap-3 text-left"
@@ -114,38 +112,39 @@
                                     version={versions[item.id]}
                                     alt=""
                                     fallback="camera"
-                                    class="wobble size-16 shrink-0 border-2 border-ink {item.available ? '' : 'opacity-50 grayscale'}"
+                                    class="size-14 shrink-0 rounded-lg border-2 border-ink {item.available ? '' : 'opacity-50 grayscale'}"
                                 />
                                 <span class="min-w-0">
                                     <span class="flex items-center gap-1.5">
                                         <DietMark diet={item.diet} size={16} />
-                                        <span class="truncate font-sign text-xl tracking-wide text-ink uppercase {item.available ? '' : 'line-through opacity-60'}">
+                                        <span class="line-clamp-2 text-lg leading-tight font-bold text-ink {item.available ? '' : 'text-muted line-through'}">
                                             {item.name}
                                         </span>
                                     </span>
-                                    <span class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm font-semibold text-muted">
-                                        <span class="font-sign text-lg text-ink">{rupees(item.price)}</span>
-                                        {#if item.calories}<span>{item.calories} kcal</span>{/if}
-                                        {#if item.vegan}<Tag tone="kraft">{dietFlagLabels.vegan}</Tag>{/if}
-                                        {#if item.jain}<Tag tone="kraft">{dietFlagLabels.jain}</Tag>{/if}
-                                    </span>
+                                    <span class="font-semibold text-muted">{rupees(item.price)}</span>
                                 </span>
                             </button>
                             <button
                                 type="button"
                                 role="switch"
                                 aria-checked={item.available}
-                                aria-label="{item.name} available"
+                                aria-label="{item.name} in stock"
                                 onclick={() => toggle(item)}
-                                class="press wobble-pill flex min-h-12 w-28 shrink-0 items-center justify-center gap-1 border-[3px] border-ink font-sign text-base tracking-wide uppercase {item.available
-                                    ? 'bg-white text-ink shadow-ink-sm'
-                                    : 'stripes text-red shadow-ink-sm'}"
+                                class="flex min-h-12 shrink-0 items-center gap-2 rounded-lg px-1"
                             >
-                                {#if item.available}
-                                    <Check size={18} strokeWidth={3.4} /> In stock
-                                {:else}
-                                    <span class="flex items-center gap-1 bg-white px-1.5"><Ban size={16} strokeWidth={3.4} /> Sold out</span>
-                                {/if}
+                                <span class="w-[4.5rem] text-right text-[15px] font-bold {item.available ? 'text-ink' : 'text-red'}">
+                                    {item.available ? "In stock" : "Sold out"}
+                                </span>
+                                <span
+                                    class="relative h-8 w-14 rounded-full border-2 border-ink transition-colors {item.available ? 'bg-veg' : 'bg-red'}"
+                                    aria-hidden="true"
+                                >
+                                    <span
+                                        class="absolute top-0.5 left-0.5 size-6 rounded-full border-2 border-ink bg-white transition-transform {item.available
+                                            ? 'translate-x-6'
+                                            : ''}"
+                                    ></span>
+                                </span>
                             </button>
                         </li>
                     {/each}
